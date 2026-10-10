@@ -281,8 +281,8 @@
         "copy": "From Settings → Data, on every plan, you download your logbook as one zip: the data file (JSON) plus the files still stored with it. You confirm, wait, then share the file. An incomplete download is not shared. Up to three completed downloads per UTC day, with at least 15 minutes between them."
       },
       {
-        "title": "Accident? What to do",
-        "copy": "On Home, a car, van, truck, motorcycle, scooter, or camper has an Accident button. It opens a step-by-step guide and the emergency number 112. General guidance, not legal advice."
+        "title": "Something wrong?",
+        "copy": "On Home, a car, van, truck, motorcycle, scooter, or camper has a Something wrong? button. It opens a hub with Accident (step-by-step guide and 112), Warning light (photo → Ask Documents), and Breakdown / assistance (roadside number when saved on your policy). General guidance, not legal advice."
       }
     ]
   },
@@ -757,8 +757,8 @@
         "a": "Because your vehicle data is then no longer scattered across different places. GarIQ connects information, documents, events, statistics and the vehicle history in one place — and makes that information easier to access, share and use."
       },
       {
-        "q": "What does the Accident guide do?",
-        "a": "On Home for a car, van, truck, motorcycle, scooter, or camper, the Accident button opens a numbered guide: steps to follow and the emergency number 112. General guidance, not legal advice. Follow the authorities' instructions."
+        "q": "What does Something wrong? on Home do?",
+        "a": "On Home for a car, van, truck, motorcycle, scooter, or camper, Something wrong? opens a hub: Accident (numbered guide and 112), Warning light (camera photo then Ask Documents about the dash light), and Breakdown / assistance (call roadside help when your policy has a saved number). General guidance, not legal advice. Follow the authorities' instructions."
       }
     ]
   },

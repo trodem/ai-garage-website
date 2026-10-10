@@ -281,8 +281,8 @@
         "copy": "Da Impostazioni → Dati, su ogni piano, scarichi il libretto in un solo zip: il file dei dati (JSON) più i file ancora presenti. Confermi, aspetti, poi condividi il file. Uno scaricamento incompleto non viene condiviso. Fino a tre scaricamenti completati per giorno UTC, con almeno 15 minuti tra uno e l'altro."
       },
       {
-        "title": "Incidente? Cosa fare",
-        "copy": "Nella Home, auto, furgone, camion, moto, scooter e camper hanno il pulsante Incidente. Apre una guida a passi e il numero di emergenza 112. Indicazioni generali, non consulenza legale."
+        "title": "Qualcosa non va?",
+        "copy": "Nella Home, auto, furgone, camion, moto, scooter e camper hanno il pulsante Qualcosa non va?. Apre un hub con Incidente (guida a passi e 112), Spia accesa (foto → Ask Documenti) e Guasto / soccorso (numero di assistenza se salvato in polizza). Indicazioni generali, non consulenza legale."
       }
     ]
   },
@@ -757,8 +757,8 @@
         "a": "Perché i dati non restano sparsi. GarIQ unisce informazioni, documenti, eventi, statistiche e storia in un posto — e le rende più facili da consultare, condividere e usare."
       },
       {
-        "q": "Cosa fa la guida Incidente?",
-        "a": "Nella Home di un'auto, un furgone, un camion, una moto, uno scooter o un camper, il pulsante Incidente apre una guida numerata: i passi da seguire e il numero di emergenza 112. Indicazioni generali, non consulenza legale. Segui le istruzioni delle autorità."
+        "q": "Cosa fa Qualcosa non va? nella Home?",
+        "a": "Nella Home di un'auto, un furgone, un camion, una moto, uno scooter o un camper, Qualcosa non va? apre un hub: Incidente (guida numerata e 112), Spia accesa (foto poi Ask Documenti sulla spia), Guasto / soccorso (chiamata assistenza se il numero è in polizza). Indicazioni generali, non consulenza legale. Segui le istruzioni delle autorità."
       }
     ]
   },
