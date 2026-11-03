@@ -782,7 +782,7 @@
       "metaTitle": "Informativa sulla privacy — GarIQ",
       "metaDescription": "Come GarIQ tratta i dati di account, veicoli e documenti; bozze AI che Lei conferma; responsabili del trattamento; conservazione; e i Suoi diritti.",
       "title": "Informativa sulla privacy",
-      "updated": "2026-10-06",
+      "updated": "2026-11-03",
       "intro": "La presente Informativa sulla privacy spiega come **GarIQ** (l’app mobile e questo sito) tratta i dati personali. Descrive il prodotto così come è rilasciato oggi. Ciò che non è elencato qui non è da noi rivendicato.",
       "sections": [
         {
@@ -811,7 +811,7 @@
         },
         {
           "title": "Conservazione, luogo e retention",
-          "body": "I dati dell’applicazione sono memorizzati in infrastruttura cloud gestita tramite i nostri responsabili del trattamento (in particolare Supabase). Le regioni di hosting esatte dipendono dalla configurazione di quel fornitore per il progetto GarIQ.\n\n**Soft delete:** quando elimina record nell’app, GarIQ li contrassegna come eliminati (deleted_at) anziché cancellare definitivamente ogni riga immediatamente. I dati cancellati sono eliminati definitivamente entro 30 giorni. Un veicolo solo inattivo, o ceduto senza essere cancellato, non viene rimosso.\n\nConserviamo i dati di account e libretto mentre l’account è attivo e per un periodo ragionevole successivo, per backup, gestione di controversie e obblighi di legge. I report di crash sono conservati secondo le impostazioni di retention del fornitore di crash reporting."
+          "body": "I dati dell’applicazione (account, libretto e file) sono memorizzati nell’infrastruttura cloud di Supabase, in un progetto ospitato nell’Unione europea (Irlanda).\n\n**Trasferimenti fuori dalla Svizzera e dallo SEE:** alcuni responsabili elencati sopra trattano dati negli Stati Uniti, in particolare i fornitori AI Anthropic, OpenAI e Perplexity, oltre ad altri fornitori di servizi della stessa lista. Quando utilizza una funzione AI, il contenuto che invia (testo, foto, PDF o contesto del veicolo) è quindi trattato fuori dalla Svizzera e dallo SEE. Per i Paesi privi di una decisione di adeguatezza riconosciuta dalla Svizzera o dall’Unione europea, i trasferimenti si basano sulle clausole contrattuali standard della Commissione europea, con gli adattamenti richiesti dal diritto svizzero, contenute negli accordi sul trattamento dei dati dei fornitori, oppure sulla certificazione del fornitore al Data Privacy Framework UE-USA e Svizzera-USA, ove presente. Può richiedere informazioni sulle garanzie applicate scrivendo a **{email}**.\n\n**Soft delete:** quando elimina record nell’app, GarIQ li contrassegna come eliminati (deleted_at) anziché cancellare definitivamente ogni riga immediatamente. I dati cancellati sono eliminati definitivamente entro 30 giorni. Un veicolo solo inattivo, o ceduto senza essere cancellato, non viene rimosso.\n\nConserviamo i dati di account e libretto mentre l’account è attivo e per un periodo ragionevole successivo, per backup, gestione di controversie e obblighi di legge. I report di crash sono conservati secondo le impostazioni di retention del fornitore di crash reporting."
         },
         {
           "title": "Cancellazione dell’account ed esportazione",

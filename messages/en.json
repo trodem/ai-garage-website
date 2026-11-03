@@ -782,7 +782,7 @@
       "metaTitle": "Privacy Policy — GarIQ",
       "metaDescription": "How GarIQ processes account, vehicle, and document data; AI drafts you confirm; processors; retention; and your rights.",
       "title": "Privacy Policy",
-      "updated": "2026-10-06",
+      "updated": "2026-11-03",
       "intro": "This Privacy Policy explains how **GarIQ** (the mobile app and this website) processes personal data. It describes the product as it ships today. If something is not listed here, we do not claim to do it.",
       "sections": [
         {
@@ -811,7 +811,7 @@
         },
         {
           "title": "Storage, location, and retention",
-          "body": "Application data is stored in cloud infrastructure operated through our processors (notably Supabase). Exact hosting regions depend on that provider’s configuration for the GarIQ project.\n\n**Soft delete:** when you delete records in the app, GarIQ marks them as deleted (`deleted_at`) rather than permanently erasing every row immediately. Deleted data is permanently removed within 30 days. A vehicle that is only inactive, or that you transferred without deleting it, is not removed.\n\nWe keep account and logbook data while your account is active and for a reasonable period afterward as needed for backups, dispute handling, and legal obligations. Crash reports are retained according to our crash-reporting provider’s retention settings."
+          "body": "Application data (account, logbook and files) is stored in Supabase cloud infrastructure, in a project hosted in the European Union (Ireland).\n\n**Transfers outside Switzerland and the EEA:** some processors listed above process data in the United States, notably the AI providers Anthropic, OpenAI and Perplexity, as well as other service providers on the same list. When you use an AI feature, the content you send (text, photos, PDFs or vehicle context) is therefore processed outside Switzerland and the EEA. For countries without an adequacy decision recognised by Switzerland or the European Union, transfers rely on the European Commission’s standard contractual clauses, with the adaptations required by Swiss law, included in the providers’ data processing agreements, or on the provider’s certification under the EU-U.S. and Swiss-U.S. Data Privacy Framework, where available. You can ask about the safeguards in place by writing to **{email}**.\n\n**Soft delete:** when you delete records in the app, GarIQ marks them as deleted (`deleted_at`) rather than permanently erasing every row immediately. Deleted data is permanently removed within 30 days. A vehicle that is only inactive, or that you transferred without deleting it, is not removed.\n\nWe keep account and logbook data while your account is active and for a reasonable period afterward as needed for backups, dispute handling, and legal obligations. Crash reports are retained according to our crash-reporting provider’s retention settings."
         },
         {
           "title": "Account deletion and export",

@@ -782,7 +782,7 @@
       "metaTitle": "Datenschutzerklärung — GarIQ",
       "metaDescription": "Wie GarIQ Konto-, Fahrzeug- und Dokumentendaten verarbeitet; KI-Entwürfe, die Sie bestätigen; Auftragsverarbeiter; Aufbewahrung; und Ihre Rechte.",
       "title": "Datenschutzerklärung",
-      "updated": "2026-10-06",
+      "updated": "2026-11-03",
       "intro": "Diese Datenschutzerklärung erläutert, wie **GarIQ** (die mobile App und diese Website) personenbezogene Daten verarbeitet. Sie beschreibt das Produkt so, wie es heute ausgeliefert wird. Was hier nicht genannt ist, beanspruchen wir nicht.",
       "sections": [
         {
@@ -811,7 +811,7 @@
         },
         {
           "title": "Speicherung, Ort und Aufbewahrung",
-          "body": "Anwendungsdaten werden in Cloud-Infrastruktur über unsere Auftragsverarbeiter gespeichert (insbesondere Supabase). Die genauen Hosting-Regionen hängen von der Konfiguration dieses Anbieters für das GarIQ-Projekt ab.\n\n**Soft delete:** Wenn Sie Datensätze in der App löschen, markiert GarIQ sie als gelöscht (deleted_at), statt jede Zeile sofort endgültig zu entfernen. Gelöschte Daten werden innerhalb von 30 Tagen endgültig entfernt. Ein Fahrzeug, das nur inaktiv ist oder das Sie ohne Löschung übertragen haben, wird nicht entfernt.\n\nWir speichern Konto- und Fahrtenbuchdaten, solange Ihr Konto aktiv ist, und danach für einen angemessenen Zeitraum für Backups, Streitfälle und gesetzliche Pflichten. Absturzberichte werden gemäß den Aufbewahrungseinstellungen unseres Absturzbericht-Anbieters aufbewahrt."
+          "body": "Die App-Daten (Konto, Fahrtenbuch und Dateien) werden in der Cloud-Infrastruktur von Supabase gespeichert, in einem Projekt mit Standort in der Europäischen Union (Irland).\n\n**Übermittlung ausserhalb der Schweiz und des EWR:** Einige oben genannte Auftragsverarbeiter verarbeiten Daten in den USA, insbesondere die KI-Anbieter Anthropic, OpenAI und Perplexity sowie weitere Dienstleister derselben Liste. Wenn Sie eine KI-Funktion nutzen, werden die Inhalte, die Sie senden (Text, Fotos, PDFs oder Fahrzeugkontext), daher ausserhalb der Schweiz und des EWR verarbeitet. Für Länder ohne von der Schweiz oder der Europäischen Union anerkannten Angemessenheitsbeschluss stützen sich die Übermittlungen auf die Standardvertragsklauseln der Europäischen Kommission mit den vom Schweizer Recht verlangten Anpassungen, die in den Auftragsverarbeitungsverträgen der Anbieter enthalten sind, oder auf die Zertifizierung des Anbieters nach dem EU-U.S. und Swiss-U.S. Data Privacy Framework, sofern vorhanden. Informationen zu den angewandten Garantien erhalten Sie unter **{email}**.\n\n**Soft delete:** Wenn Sie Datensätze in der App löschen, markiert GarIQ sie als gelöscht (deleted_at), statt jede Zeile sofort endgültig zu entfernen. Gelöschte Daten werden innerhalb von 30 Tagen endgültig entfernt. Ein Fahrzeug, das nur inaktiv ist oder das Sie ohne Löschung übertragen haben, wird nicht entfernt.\n\nWir speichern Konto- und Fahrtenbuchdaten, solange Ihr Konto aktiv ist, und danach für einen angemessenen Zeitraum für Backups, Streitfälle und gesetzliche Pflichten. Absturzberichte werden gemäß den Aufbewahrungseinstellungen unseres Absturzbericht-Anbieters aufbewahrt."
         },
         {
           "title": "Kontolöschung und Export",
