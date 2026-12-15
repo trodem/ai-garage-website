@@ -598,9 +598,6 @@
     "copy": "Install from the store, sign in, and add your first vehicle in minutes.",
     "playStore": "Google Play",
     "appStore": "App Store",
-    "waitlistCopy": "GarIQ is in soft launch. Request access and we'll send you the install link for your device.",
-    "waitlistCta": "Request access",
-    "waitlistHint": "Tell us your platform (iOS or Android) in the email — no fake store badges, no dead ends.",
     "brandLine": "Snap it. Scan it. Ask GarIQ.",
     "microTrust": "30-day trial · AI never saves without you · IT / DE / EN"
   },

@@ -598,9 +598,6 @@
     "copy": "Aus dem Store installieren, anmelden, erstes Fahrzeug in Minuten anlegen.",
     "playStore": "Google Play",
     "appStore": "App Store",
-    "waitlistCopy": "GarIQ ist im Soft Launch. Zugang anfordern — wir senden dir den Installationslink für dein Gerät.",
-    "waitlistCta": "Zugang anfordern",
-    "waitlistHint": "Nenne die Plattform (iOS oder Android) in der E-Mail — keine Fake-Store-Badges, keine Sackgassen.",
     "brandLine": "Snap it. Scan it. Ask GarIQ.",
     "microTrust": "30 Tage Probe · Kein Speichern ohne dich · IT / DE / EN"
   },
