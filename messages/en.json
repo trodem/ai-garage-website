@@ -18,7 +18,7 @@
     "toggleThemeAria": "Toggle dark mode",
     "openMenuAria": "Open menu",
     "themeButton": "Theme",
-    "ctaDownload": "Start free"
+    "ctaDownload": "Start 30-day trial"
   },
   "hero": {
     "badge": "The intelligent vehicle logbook",
@@ -30,7 +30,7 @@
     "supportHook": "Thanks to artificial intelligence, GarIQ understands all the information you've added and lets you ask anything about your vehicle, finding answers in your data, fast.",
     "slogan": "Snap it. Scan it. Ask GarIQ.",
     "subtitle": "Photo, PDF, Smart Scan, or chat → AI drafts the entry and you confirm, every time. Then Ask your logbook or your document vault — in Italian, German, or English. Fuel, service, taxes, inspections, EV charging, expenses, and trips on a timeline and in statistics — plus insurance policies in the vault — even across currencies.",
-    "ctaPrimary": "Start free",
+    "ctaPrimary": "Start 30-day trial",
     "ctaSecondary": "Ask & log",
     "stat1Title": "Log your way",
     "stat1Copy": "Form, photo, PDF, chat, or Smart Scan — same review step every time.",
@@ -375,7 +375,7 @@
       },
       {
         "title": "Timeline year export",
-        "copy": "Export a calendar year of events as PDF from Timeline — Basic and Advanced. Not included on Free."
+        "copy": "Export a calendar year of events as PDF from Timeline. Included with GarIQ."
       },
       {
         "title": "Privacy by design",
@@ -594,15 +594,15 @@
     ]
   },
   "plans": {
-    "label": "Plans & AI",
-    "title": "The right GarIQ for your garage.",
-    "copy": "Start with your first vehicle on Free, unlock the full personal logbook on Basic, or share garages and manage more vehicles on Advanced. Choose the plan that fits your vehicle world.",
+    "label": "GarIQ",
+    "title": "One subscription. Your data stays yours.",
+    "copy": "30 days with everything included. After that GarIQ stays visible and exportable until you subscribe in the app.",
     "notes": {
       "title": "Notes on AI uses & billing",
       "items": [
         {
           "heading": "AI uses",
-          "body": "AI uses power features such as reading photos and PDFs, preparing entries via chat, or answering questions about your vehicle data. Free includes 5 AI uses per month. Basic and Advanced include unlimited AI with fair use. If Free uses are exhausted, manual entry remains available at any time."
+          "body": "During the 30-day trial and while you are subscribed, AI can read photos and PDFs, prepare entries, and answer questions about your vehicle. After the trial, without a subscription, you can still read and export everything. New changes, uploads, and AI wait until you subscribe."
         },
         {
           "heading": "You decide what is saved",
@@ -618,56 +618,20 @@
     "cta": "Download GarIQ",
     "tiers": [
       {
-        "id": "free",
-        "name": "Free",
-        "price": "Free",
-        "description": "Everything you need to accompany your first vehicle digitally — with a complete logbook, statistics and AI support.",
-        "badge": "To start",
-        "featured": false,
-        "highlights": [
-          "1 garage · 1 vehicle",
-          "Complete vehicle history & statistics",
-          "5 AI uses per month",
-          "Capture fuel & charging from a photo",
-          "Notes, fuel & charging via chat",
-          "Ask GarIQ — within your available AI uses",
-          "Download your logbook from Settings as a zip",
-          "No sharing · no timeline export · no saved scan attachments",
-          "Manual entry anytime"
-        ]
-      },
-      {
-        "id": "basic",
-        "name": "Basic",
-        "price": "CHF 4.90 / month",
-        "description": "The complete personal logbook: more vehicles, unlimited AI, timeline export and saved scan attachments — without garage sharing.",
-        "badge": "Recommended",
-        "featured": false,
-        "highlights": [
-          "Everything from Free",
-          "Up to 5 active vehicles",
-          "Personal garage — no sharing",
-          "Unlimited AI (fair use)",
-          "Capture information by photo, PDF or chat",
-          "Smart Scan & Smart Insert",
-          "AI-supported document management for your vehicle",
-          "Export vehicle history as PDF",
-          "Keep original photos and PDFs on the events"
-        ]
-      },
-      {
-        "id": "advanced",
-        "name": "Advanced",
-        "price": "CHF 9.90 / month",
-        "description": "For families, enthusiasts and small businesses with several vehicles: more garages, shared access, and more room to grow.",
-        "badge": "Most flexible",
+        "id": "pro",
+        "name": "GarIQ",
+        "price": "CHF 4.90 / month · CHF 34.90 / year",
+        "description": "30 days with everything included. Then GarIQ stays visible and exportable until you subscribe in the App Store or Google Play.",
+        "badge": "30-day trial",
         "featured": true,
         "highlights": [
-          "Everything from Basic",
-          "Up to 2 owned garages",
-          "Up to 10 active vehicles per garage",
-          "Share your garage with up to 5 members",
-          "Unlimited AI (fair use)"
+          "Unlimited garages and vehicles",
+          "Share a garage with up to 5 members",
+          "Smart Scan, Smart Insert, and Ask",
+          "Vehicle Passport PDF",
+          "2 GB for photos and documents",
+          "Download your data anytime",
+          "After the trial, your logbook stays readable"
         ]
       }
     ]
@@ -682,7 +646,7 @@
     "waitlistCta": "Request access",
     "waitlistHint": "Tell us your platform (iOS or Android) in the email — no fake store badges, no dead ends.",
     "brandLine": "Snap it. Scan it. Ask GarIQ.",
-    "microTrust": "Free to start · AI never saves without you · IT / DE / EN"
+    "microTrust": "30-day trial · AI never saves without you · IT / DE / EN"
   },
   "faq": {
     "label": "FAQ",
@@ -702,7 +666,7 @@
       },
       {
         "q": "Can I share my vehicle data with others?",
-        "a": "Yes — on the Advanced plan. With a shared garage, several people can access the same vehicles and their information. Partners, family members or other co-users can work on the vehicle history together. You can decide who has which rights. Free and Basic stay personal (no garage sharing)."
+        "a": "Yes. You can share a garage with up to 5 members and decide who has which rights. Sharing is part of the subscription and of the 30-day trial. After the trial, without a subscription, the garage stays visible but new invites wait until you subscribe."
       },
       {
         "q": "What happens to the vehicle history when I sell my vehicle?",
@@ -714,7 +678,7 @@
       },
       {
         "q": "Can I export my data from GarIQ?",
-        "a": "Yes. In Settings → Data, on every plan, you confirm, wait, and then share one zip of your logbook: the data file (JSON) plus the files still stored with it. An incomplete download is not shared. You can finish up to three of these downloads per UTC day, with at least 15 minutes between them.\n\nA separate Timeline year export, as PDF, is included on Basic and Advanced. It is not included on Free."
+        "a": "Yes. In Settings → Data you confirm, wait, and then share one zip of your logbook: the data file (JSON) plus the files still stored with it. An incomplete download is not shared. You can finish up to three of these downloads per UTC day, with at least 15 minutes between them. The download stays available after the trial, even if you have not subscribed.\n\nA Timeline year export, as PDF, is included with GarIQ."
       },
       {
         "q": "Can I see how much my vehicle really costs?",
@@ -765,7 +729,7 @@
   "finalCta": {
     "badge": "Snap it. Scan it. Ask GarIQ.",
     "title": "Ready when you are.",
-    "copy": "Start free on your first vehicle. AI drafts — you confirm every save.",
+    "copy": "Start a 30-day trial. AI drafts — you confirm every save.",
     "microTrust": "IT / DE / EN · Checkout only in the app · No AI autosave",
     "ctaPrimary": "Download GarIQ",
     "ctaSecondary": "View plans"
@@ -815,7 +779,7 @@
         },
         {
           "title": "Account deletion and export",
-          "body": "You can delete your account from inside the GarIQ app. If you delete your account, events you logged in other people’s shared garages remain visible to the owner, with your name. Account deletion soft-deletes personal data where appropriate, preserves shared-garage history so other members are not left with broken records, and deletes your authentication user so you can no longer sign in.\n\nFrom Settings → Data you can download your logbook on every plan, before or instead of deletion: one zip with the data file (JSON) and the files still stored with it. An incomplete download is not shared. You can finish up to three of these downloads per UTC day, with at least 15 minutes between them. A separate Timeline year export as PDF is included on Basic and Advanced, and is not included on Free."
+          "body": "You can delete your account from inside the GarIQ app. If you delete your account, events you logged in other people’s shared garages remain visible to the owner, with your name. Account deletion soft-deletes personal data where appropriate, preserves shared-garage history so other members are not left with broken records, and deletes your authentication user so you can no longer sign in.\n\nFrom Settings → Data you can download your logbook before or instead of deletion, including after the trial: one zip with the data file (JSON) and the files still stored with it. An incomplete download is not shared. You can finish up to three of these downloads per UTC day, with at least 15 minutes between them. A Timeline year export as PDF is included with GarIQ."
         },
         {
           "title": "Your rights and how to contact us",
@@ -1130,7 +1094,7 @@
       },
       {
         "title": "Capture your way",
-        "copy": "Pick the event type, then form, photo, PDF, or chat — or use Smart Scan / Smart Insert (Basic+) without picking a type. AI prepares a draft; you confirm.",
+        "copy": "Pick the event type, then form, photo, PDF, or chat — or use Smart Scan / Smart Insert without picking a type. Both are part of the 30-day trial and the subscription. AI prepares a draft; you confirm.",
         "alt": "GarIQ screen: fuel receipt turned into an editable draft with Confirm."
       },
       {

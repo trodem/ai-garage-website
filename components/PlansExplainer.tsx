@@ -24,7 +24,7 @@ export default async function PlansExplainer() {
         <p className="section-copy mt-4">{t("copy")}</p>
       </Reveal>
 
-      <div className="mt-12 grid gap-5 md:grid-cols-3">
+      <div className="mt-12 grid max-w-xl gap-5">
         {tiers.map((plan) => (
           <Reveal
             as="article"

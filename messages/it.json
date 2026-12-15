@@ -18,7 +18,7 @@
     "toggleThemeAria": "Attiva o disattiva il tema scuro",
     "openMenuAria": "Apri menu",
     "themeButton": "Tema",
-    "ctaDownload": "Inizia gratis"
+    "ctaDownload": "Prova 30 giorni"
   },
   "hero": {
     "badge": "Il logbook intelligente del tuo veicolo",
@@ -30,7 +30,7 @@
     "supportHook": "Grazie all'intelligenza artificiale, GarIQ comprende tutte le informazioni che hai inserito e ti permette di chiedere qualsiasi cosa sul tuo veicolo, trovando rapidamente le risposte nei tuoi dati.",
     "slogan": "Snap it. Scan it. Ask GarIQ.",
     "subtitle": "Foto, PDF, Smart Scan o chat → l'IA prepara la voce e tu confermi, sempre. Poi Ask sul libretto o sul vault documenti — in italiano, tedesco o inglese. Rifornimenti, tagliandi, tasse, revisioni, ricariche EV, spese e viaggi in timeline e statistiche — più le polizze nel vault — anche in più valute.",
-    "ctaPrimary": "Inizia gratis",
+    "ctaPrimary": "Prova 30 giorni",
     "ctaSecondary": "Chiedi e registra",
     "stat1Title": "A modo tuo",
     "stat1Copy": "Form, foto, PDF, chat o Smart Scan — sempre con revisione.",
@@ -375,7 +375,7 @@
       },
       {
         "title": "Export timeline per anno",
-        "copy": "Esporta un anno di eventi in PDF dalla Timeline — piani Basic e Advanced. Non incluso nel Free."
+        "copy": "Esporta un anno di eventi in PDF dalla Timeline. Incluso in GarIQ."
       },
       {
         "title": "Privacy",
@@ -594,15 +594,15 @@
     ]
   },
   "plans": {
-    "label": "Piani e IA",
-    "title": "Il GarIQ giusto per il tuo garage.",
-    "copy": "Parti dal primo veicolo con Free, sblocca il libretto personale completo con Basic, oppure condividi i garage e gestisci più veicoli con Advanced. Scegli il piano adatto al tuo mondo veicoli.",
+    "label": "GarIQ",
+    "title": "Un abbonamento. I tuoi dati restano tuoi.",
+    "copy": "30 giorni con tutto incluso. Poi GarIQ resta visibile ed esportabile finché non ti abboni nell'app.",
     "notes": {
       "title": "Note su utilizzi IA e fatturazione",
       "items": [
         {
           "heading": "Utilizzi IA",
-          "body": "Gli utilizzi IA alimentano funzioni come leggere foto e PDF, preparare voci in chat o rispondere a domande sui dati del veicolo. Free include 5 utilizzi IA al mese. Basic e Advanced includono IA illimitata con fair use. Se gli utilizzi Free sono esauriti, l'inserimento manuale resta sempre disponibile."
+          "body": "Durante i 30 giorni di prova e mentre sei abbonato, l'IA legge foto e PDF, prepara le voci e risponde sui dati del veicolo. Dopo la prova, senza abbonamento, puoi ancora leggere ed esportare tutto. Modifiche, caricamenti e IA aspettano l'abbonamento."
         },
         {
           "heading": "Decidi tu cosa viene salvato",
@@ -618,56 +618,20 @@
     "cta": "Scarica GarIQ",
     "tiers": [
       {
-        "id": "free",
-        "name": "Free",
-        "price": "Gratuito",
-        "description": "Tutto ciò che ti serve per accompagnare digitalmente il primo veicolo — con libretto completo, statistiche e supporto IA.",
-        "badge": "Per iniziare",
-        "featured": false,
-        "highlights": [
-          "1 garage · 1 veicolo",
-          "Cronologia veicolo e statistiche complete",
-          "5 utilizzi IA al mese",
-          "Rifornimenti e ricariche da foto",
-          "Note, rifornimento e ricarica in chat",
-          "Chiedi a GarIQ — entro gli utilizzi IA disponibili",
-          "Scarica il libretto da Impostazioni come zip",
-          "Niente condivisione · niente export timeline · niente allegati scan salvati",
-          "Inserimento manuale sempre possibile"
-        ]
-      },
-      {
-        "id": "basic",
-        "name": "Basic",
-        "price": "CHF 4.90 / mese",
-        "description": "Il libretto personale completo: più veicoli, IA illimitata, export timeline e allegati scan salvati — senza condivisione del garage.",
-        "badge": "Consigliato",
-        "featured": false,
-        "highlights": [
-          "Tutto del Free",
-          "Fino a 5 veicoli attivi",
-          "Garage personale — nessuna condivisione",
-          "IA illimitata (fair use)",
-          "Registra informazioni con foto, PDF o chat",
-          "Smart Scan & Smart Insert",
-          "Gestione documenti con IA per il tuo veicolo",
-          "Esporta la storia del veicolo come PDF",
-          "Tieni foto e PDF originali sugli eventi"
-        ]
-      },
-      {
-        "id": "advanced",
-        "name": "Advanced",
-        "price": "CHF 9.90 / mese",
-        "description": "Per famiglie, appassionati e piccole aziende con più veicoli: più garage, accesso condiviso e più spazio per crescere.",
-        "badge": "Il più flessibile",
+        "id": "pro",
+        "name": "GarIQ",
+        "price": "CHF 4.90 / mese · CHF 34.90 / anno",
+        "description": "30 giorni con tutto incluso. Poi GarIQ resta visibile ed esportabile finché non ti abboni su App Store o Google Play.",
+        "badge": "Prova 30 giorni",
         "featured": true,
         "highlights": [
-          "Tutto del Basic",
-          "Fino a 2 garage propri",
-          "Fino a 10 veicoli attivi per garage",
-          "Condividi il garage con fino a 5 membri",
-          "IA illimitata (fair use)"
+          "Garage e veicoli senza limite",
+          "Condividi un garage con fino a 5 membri",
+          "Smart Scan, Smart Insert e Ask",
+          "Passaporto veicolo in PDF",
+          "2 GB per foto e documenti",
+          "Scarica i tuoi dati quando vuoi",
+          "Dopo la prova il libretto resta leggibile"
         ]
       }
     ]
@@ -682,7 +646,7 @@
     "waitlistCta": "Richiedi accesso",
     "waitlistHint": "Indica la piattaforma (iOS o Android) nell'email — niente badge store finti, niente vicoli ciechi.",
     "brandLine": "Snap it. Scan it. Ask GarIQ.",
-    "microTrust": "Gratis per iniziare · L'IA non salva senza di te · IT / DE / EN"
+    "microTrust": "Prova 30 giorni · L'IA non salva senza di te · IT / DE / EN"
   },
   "faq": {
     "label": "FAQ",
@@ -702,7 +666,7 @@
       },
       {
         "q": "Posso condividere i dati del veicolo con altri?",
-        "a": "Sì — con il piano Advanced. Con un garage condiviso più persone accedono agli stessi veicoli e alle stesse informazioni. Partner, familiari o altri utilizzatori possono lavorare insieme sulla storia. Puoi decidere chi ha quali diritti. Free e Basic restano personali (nessuna condivisione del garage)."
+        "a": "Sì. Puoi condividere un garage con fino a 5 membri e decidere chi ha quali diritti. La condivisione fa parte dell'abbonamento e dei 30 giorni di prova. Dopo la prova, senza abbonamento, il garage resta visibile ma i nuovi inviti aspettano l'abbonamento."
       },
       {
         "q": "Cosa succede alla storia se vendo il veicolo?",
@@ -714,7 +678,7 @@
       },
       {
         "q": "Posso esportare i dati da GarIQ?",
-        "a": "Sì. In Impostazioni → Dati, su ogni piano, confermi, aspetti e poi condividi un solo zip del libretto: il file dei dati (JSON) più i file ancora presenti. Uno scaricamento incompleto non viene condiviso. Puoi completare fino a tre di questi scaricamenti per giorno UTC, con almeno 15 minuti tra uno e l'altro.\n\nL'export della Timeline per anno, in PDF, è incluso in Basic e Advanced. Non è incluso nel Free."
+        "a": "Sì. In Impostazioni → Dati confermi, aspetti e poi condividi un solo zip del libretto: il file dei dati (JSON) più i file ancora presenti. Uno scaricamento incompleto non viene condiviso. Puoi completare fino a tre di questi scaricamenti per giorno UTC, con almeno 15 minuti tra uno e l'altro. Lo scaricamento resta disponibile dopo la prova, anche senza abbonamento.\n\nL'export della Timeline per anno, in PDF, è incluso in GarIQ."
       },
       {
         "q": "Posso vedere quanto mi costa davvero il veicolo?",
@@ -765,7 +729,7 @@
   "finalCta": {
     "badge": "Snap it. Scan it. Ask GarIQ.",
     "title": "Quando vuoi tu.",
-    "copy": "Inizia gratis sul primo veicolo. L'IA prepara — confermi tu ogni salvataggio.",
+    "copy": "Inizia la prova di 30 giorni. L'IA prepara — confermi tu ogni salvataggio.",
     "microTrust": "IT / DE / EN · Checkout solo in app · Nessun autosave IA",
     "ctaPrimary": "Scarica GarIQ",
     "ctaSecondary": "Vedi i piani"
@@ -815,7 +779,7 @@
         },
         {
           "title": "Cancellazione dell’account ed esportazione",
-          "body": "Può eliminare l’account dall’interno dell’app GarIQ. Se cancella il Suo account, gli eventi che ha registrato nei garage condivisi di altri utenti restano visibili al proprietario, con il Suo nome. La cancellazione dell’account soft-elimina i dati personali ove appropriato, preserva la cronologia dei garage condivisi affinché gli altri membri non restino con record corrotti, ed elimina l’utente di autenticazione così che non possa più accedere.\n\nDa Impostazioni → Dati può scaricare il libretto su ogni piano, prima o al posto della cancellazione: un solo zip con il file dei dati (JSON) e i file ancora presenti. Uno scaricamento incompleto non viene condiviso. Può completare fino a tre di questi scaricamenti per giorno UTC, con almeno 15 minuti tra uno e l’altro. L’export della Timeline per anno, in PDF, è incluso in Basic e Advanced, e non è incluso nel Free."
+          "body": "Può eliminare l’account dall’interno dell’app GarIQ. Se cancella il Suo account, gli eventi che ha registrato nei garage condivisi di altri utenti restano visibili al proprietario, con il Suo nome. La cancellazione dell’account soft-elimina i dati personali ove appropriato, preserva la cronologia dei garage condivisi affinché gli altri membri non restino con record corrotti, ed elimina l’utente di autenticazione così che non possa più accedere.\n\nDa Impostazioni → Dati può scaricare il libretto prima o al posto della cancellazione, anche dopo la prova: un solo zip con il file dei dati (JSON) e i file ancora presenti. Uno scaricamento incompleto non viene condiviso. Può completare fino a tre di questi scaricamenti per giorno UTC, con almeno 15 minuti tra uno e l’altro. L’export della Timeline per anno, in PDF, è incluso in GarIQ."
         },
         {
           "title": "I Suoi diritti e come contattarci",
@@ -1130,7 +1094,7 @@
       },
       {
         "title": "Cattura come vuoi",
-        "copy": "Scegli il tipo di evento, poi form, foto, PDF o chat — oppure Smart Scan / Smart Insert (Basic+) senza scegliere il tipo. L'IA prepara la bozza; tu confermi.",
+        "copy": "Scegli il tipo di evento, poi form, foto, PDF o chat — oppure Smart Scan / Smart Insert senza scegliere il tipo. Entrambi fanno parte della prova di 30 giorni e dell'abbonamento. L'IA prepara la bozza; tu confermi.",
         "alt": "Schermata GarIQ: scontrino carburante trasformato in bozza modificabile."
       },
       {

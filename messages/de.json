@@ -18,7 +18,7 @@
     "toggleThemeAria": "Dunkelmodus umschalten",
     "openMenuAria": "Menü öffnen",
     "themeButton": "Thema",
-    "ctaDownload": "Kostenlos starten"
+    "ctaDownload": "30 Tage testen"
   },
   "hero": {
     "badge": "Das intelligente Fahrtenbuch",
@@ -30,7 +30,7 @@
     "supportHook": "Dank künstlicher Intelligenz versteht GarIQ alle Informationen, die du erfasst hast, und lässt dich alles zu deinem Fahrzeug fragen — mit schnellen Antworten aus deinen Daten.",
     "slogan": "Snap it. Scan it. Ask GarIQ.",
     "subtitle": "Foto, PDF, Smart Scan oder Chat → die KI erstellt den Eintrag und du bestätigst, immer. Dann Ask im Fahrtenbuch oder in der Dokumentenablage — auf Italienisch, Deutsch oder Englisch. Tanken, Wartung, Steuern, Prüfungen, E-Laden, Ausgaben und Fahrten in Timeline und Statistik — plus Policen im Vault — auch über mehrere Währungen.",
-    "ctaPrimary": "Kostenlos starten",
+    "ctaPrimary": "30 Tage testen",
     "ctaSecondary": "Fragen & erfassen",
     "stat1Title": "Dein Weg",
     "stat1Copy": "Formular, Foto, PDF, Chat oder Smart Scan — immer mit Prüfschritt.",
@@ -375,7 +375,7 @@
       },
       {
         "title": "Timeline-Jahrexport",
-        "copy": "Exportiere ein Kalenderjahr als PDF aus der Timeline — Basic und Advanced. Nicht in Free enthalten."
+        "copy": "Exportiere ein Kalenderjahr als PDF aus der Timeline. In GarIQ enthalten."
       },
       {
         "title": "Datenschutz",
@@ -594,15 +594,15 @@
     ]
   },
   "plans": {
-    "label": "Tarife & KI",
-    "title": "Der passende GarIQ für deine Garage.",
-    "copy": "Starte mit deinem ersten Fahrzeug auf Free, hole das vollständige persönliche Fahrtenbuch mit Basic, oder teile Garagen und verwalte mehr Fahrzeuge mit Advanced. Wähle den Tarif, der zu deiner Fahrzeugwelt passt.",
+    "label": "GarIQ",
+    "title": "Ein Abo. Deine Daten bleiben deine.",
+    "copy": "30 Tage mit allem inklusive. Danach bleibt GarIQ sichtbar und exportierbar, bis du in der App abonnierst.",
     "notes": {
       "title": "Hinweise zu KI-Nutzungen & Abrechnung",
       "items": [
         {
           "heading": "KI-Nutzungen",
-          "body": "KI-Nutzungen speisen Funktionen wie das Lesen von Fotos und PDFs, das Vorbereiten von Einträgen per Chat oder Antworten zu deinen Fahrzeugdaten. Free enthält 5 KI-Nutzungen pro Monat. Basic und Advanced enthalten unbegrenzte KI mit Fair Use. Wenn die Free-Nutzungen aufgebraucht sind, bleibt die manuelle Eingabe jederzeit verfügbar."
+          "body": "Während der 30 Tage Probe und solange du abonniert bist, liest die KI Fotos und PDFs, bereitet Einträge vor und beantwortet Fragen zu deinen Fahrzeugdaten. Nach der Probe, ohne Abo, kannst du alles weiter lesen und exportieren. Änderungen, Uploads und KI warten auf das Abo."
         },
         {
           "heading": "Du entscheidest, was gespeichert wird",
@@ -618,56 +618,20 @@
     "cta": "GarIQ laden",
     "tiers": [
       {
-        "id": "free",
-        "name": "Free",
-        "price": "Kostenlos",
-        "description": "Alles, was du brauchst, um dein erstes Fahrzeug digital zu begleiten – mit vollständigem Fahrtenbuch, Statistik und KI-Unterstützung.",
-        "badge": "Einstieg",
-        "featured": false,
-        "highlights": [
-          "1 Garage · 1 Fahrzeug",
-          "Vollständige Fahrzeughistorie & Statistik",
-          "5 KI-Nutzungen pro Monat",
-          "Tank- & Ladevorgänge per Foto erfassen",
-          "Notizen, Tanken & Laden per Chat",
-          "GarIQ fragen – innerhalb deiner verfügbaren KI-Nutzungen",
-          "Fahrtenbuch aus den Einstellungen als Zip herunterladen",
-          "Kein Teilen · kein Timeline-Export · keine gespeicherten Scan-Anhänge",
-          "Manuelle Eingabe jederzeit möglich"
-        ]
-      },
-      {
-        "id": "basic",
-        "name": "Basic",
-        "price": "CHF 4.90 / Monat",
-        "description": "Das vollständige persönliche Fahrtenbuch: mehr Fahrzeuge, unbegrenzte KI, Timeline-Export und gespeicherte Scan-Anhänge — ohne Garage-Sharing.",
-        "badge": "Empfohlen",
-        "featured": false,
-        "highlights": [
-          "Alles aus Free",
-          "Bis zu 5 aktive Fahrzeuge",
-          "Persönliche Garage — kein Teilen",
-          "Unbegrenzte KI (Fair Use)",
-          "Informationen per Foto, PDF oder Chat erfassen",
-          "Smart Scan & Smart Insert",
-          "KI-gestützte Dokumentenverwaltung für dein Fahrzeug",
-          "Fahrzeuggeschichte als PDF exportieren",
-          "Originalfotos und PDFs direkt bei den Ereignissen behalten"
-        ]
-      },
-      {
-        "id": "advanced",
-        "name": "Advanced",
-        "price": "CHF 9.90 / Monat",
-        "description": "Für Familien, Enthusiasten und kleine Unternehmen mit mehreren Fahrzeugen: mehr Garagen, gemeinsamer Zugriff und mehr Raum zum Wachsen.",
-        "badge": "Am flexibelsten",
+        "id": "pro",
+        "name": "GarIQ",
+        "price": "CHF 4.90 / Monat · CHF 34.90 / Jahr",
+        "description": "30 Tage mit allem inklusive. Danach bleibt GarIQ sichtbar und exportierbar, bis du im App Store oder bei Google Play abonnierst.",
+        "badge": "30 Tage Probe",
         "featured": true,
         "highlights": [
-          "Alles aus Basic",
-          "Bis zu 2 eigene Garagen",
-          "Bis zu 10 aktive Fahrzeuge pro Garage",
-          "Garage mit bis zu 5 Mitgliedern teilen",
-          "Unbegrenzte KI (Fair Use)"
+          "Garagen und Fahrzeuge ohne Limit",
+          "Eine Garage mit bis zu 5 Mitgliedern teilen",
+          "Smart Scan, Smart Insert und Ask",
+          "Fahrzeugpass als PDF",
+          "2 GB für Fotos und Dokumente",
+          "Daten jederzeit herunterladen",
+          "Nach der Probe bleibt das Fahrtenbuch lesbar"
         ]
       }
     ]
@@ -682,7 +646,7 @@
     "waitlistCta": "Zugang anfordern",
     "waitlistHint": "Nenne die Plattform (iOS oder Android) in der E-Mail — keine Fake-Store-Badges, keine Sackgassen.",
     "brandLine": "Snap it. Scan it. Ask GarIQ.",
-    "microTrust": "Kostenlos starten · Kein Speichern ohne dich · IT / DE / EN"
+    "microTrust": "30 Tage Probe · Kein Speichern ohne dich · IT / DE / EN"
   },
   "faq": {
     "label": "FAQ",
@@ -702,7 +666,7 @@
       },
       {
         "q": "Kann ich meine Fahrzeugdaten auch mit anderen teilen?",
-        "a": "Ja — im Advanced-Tarif. Mit einer gemeinsamen Garage können mehrere Personen auf dieselben Fahrzeuge und deren Informationen zugreifen. So können beispielsweise Partner, Familienmitglieder oder andere Mitnutzer gemeinsam an der Fahrzeuggeschichte arbeiten. Dabei kannst du festlegen, wer welche Rechte hat. Free und Basic bleiben persönlich (kein Garage-Sharing)."
+        "a": "Ja. Du kannst eine Garage mit bis zu 5 Mitgliedern teilen und festlegen, wer welche Rechte hat. Teilen gehört zum Abo und zur 30-Tage-Probe. Nach der Probe, ohne Abo, bleibt die Garage sichtbar, neue Einladungen warten auf das Abo."
       },
       {
         "q": "Was passiert mit der Fahrzeuggeschichte, wenn ich mein Fahrzeug verkaufe?",
@@ -714,7 +678,7 @@
       },
       {
         "q": "Kann ich meine Daten aus GarIQ exportieren?",
-        "a": "Ja. Unter Einstellungen → Daten bestätigst du auf jedem Tarif, wartest und teilst dann ein Zip deines Fahrtenbuchs: die Datendatei (JSON) plus die Dateien, die noch gespeichert sind. Ein unvollständiger Download wird nicht geteilt. Du kannst bis zu drei dieser Downloads pro UTC-Tag abschließen, mit mindestens 15 Minuten Abstand.\n\nEin separater Timeline-Jahrexport als PDF ist in Basic und Advanced enthalten. In Free ist er nicht enthalten."
+        "a": "Ja. Unter Einstellungen → Daten bestätigst du, wartest und teilst dann ein Zip deines Fahrtenbuchs: die Datendatei (JSON) plus die Dateien, die noch gespeichert sind. Ein unvollständiger Download wird nicht geteilt. Du kannst bis zu drei dieser Downloads pro UTC-Tag abschließen, mit mindestens 15 Minuten Abstand. Der Download bleibt nach der Probe verfügbar, auch ohne Abo.\n\nEin Timeline-Jahrexport als PDF ist in GarIQ enthalten."
       },
       {
         "q": "Kann ich sehen, wie viel mein Fahrzeug wirklich kostet?",
@@ -765,7 +729,7 @@
   "finalCta": {
     "badge": "Snap it. Scan it. Ask GarIQ.",
     "title": "Bereit, wenn du es bist.",
-    "copy": "Kostenlos starten mit dem ersten Fahrzeug. KI entwirft — du bestätigst jedes Speichern.",
+    "copy": "Starte die 30-Tage-Probe. KI entwirft — du bestätigst jedes Speichern.",
     "microTrust": "IT / DE / EN · Checkout nur in der App · Kein KI-Autosave",
     "ctaPrimary": "GarIQ laden",
     "ctaSecondary": "Tarife ansehen"
@@ -815,7 +779,7 @@
         },
         {
           "title": "Kontolöschung und Export",
-          "body": "Sie können Ihr Konto in der GarIQ-App löschen. Wenn Sie Ihr Konto löschen, bleiben Ereignisse, die Sie in den gemeinsamen Garagen anderer Nutzer erfasst haben, für den Eigentümer sichtbar, mit Ihrem Namen. Die Kontolöschung soft-löscht personenbezogene Daten wo angemessen, bewahrt die Historie gemeinsamer Garagen, damit andere Mitglieder keine beschädigten Datensätze zurücklassen, und löscht Ihren Authentifizierungsnutzer, sodass Sie sich nicht mehr anmelden können.\n\nUnter Einstellungen → Daten können Sie Ihr Fahrtenbuch auf jedem Tarif herunterladen, vor oder anstelle der Löschung: ein Zip mit der Datendatei (JSON) und den Dateien, die noch gespeichert sind. Ein unvollständiger Download wird nicht geteilt. Sie können bis zu drei dieser Downloads pro UTC-Tag abschließen, mit mindestens 15 Minuten Abstand. Ein separater Timeline-Jahrexport als PDF ist in Basic und Advanced enthalten und in Free nicht enthalten."
+          "body": "Sie können Ihr Konto in der GarIQ-App löschen. Wenn Sie Ihr Konto löschen, bleiben Ereignisse, die Sie in den gemeinsamen Garagen anderer Nutzer erfasst haben, für den Eigentümer sichtbar, mit Ihrem Namen. Die Kontolöschung soft-löscht personenbezogene Daten wo angemessen, bewahrt die Historie gemeinsamer Garagen, damit andere Mitglieder keine beschädigten Datensätze zurücklassen, und löscht Ihren Authentifizierungsnutzer, sodass Sie sich nicht mehr anmelden können.\n\nUnter Einstellungen → Daten können Sie Ihr Fahrtenbuch vor oder anstelle der Löschung herunterladen, auch nach der Probe: ein Zip mit der Datendatei (JSON) und den Dateien, die noch gespeichert sind. Ein unvollständiger Download wird nicht geteilt. Sie können bis zu drei dieser Downloads pro UTC-Tag abschließen, mit mindestens 15 Minuten Abstand. Ein Timeline-Jahrexport als PDF ist in GarIQ enthalten."
         },
         {
           "title": "Ihre Rechte und wie Sie uns kontaktieren",
@@ -1130,7 +1094,7 @@
       },
       {
         "title": "Erfassen wie du willst",
-        "copy": "Ereignistyp wählen, dann Formular, Foto, PDF oder Chat — oder Smart Scan / Smart Insert (Basic+) ohne Typwahl. KI erstellt den Entwurf; du bestätigst.",
+        "copy": "Ereignistyp wählen, dann Formular, Foto, PDF oder Chat — oder Smart Scan / Smart Insert ohne Typwahl. Beides gehört zur 30-Tage-Probe und zum Abo. KI erstellt den Entwurf; du bestätigst.",
         "alt": "GarIQ-Screen: Tankbeleg wird zum bearbeitbaren Entwurf."
       },
       {
