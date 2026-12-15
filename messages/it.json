@@ -13,7 +13,6 @@
     "homeAria": "Home GarIQ",
     "navFeatures": "Funzioni",
     "navAsk": "Chiedi e registra",
-    "navPlans": "Piani",
     "navFaq": "FAQ",
     "toggleThemeAria": "Attiva o disattiva il tema scuro",
     "openMenuAria": "Apri menu",
@@ -593,49 +592,6 @@
       }
     ]
   },
-  "plans": {
-    "label": "GarIQ",
-    "title": "Un abbonamento. I tuoi dati restano tuoi.",
-    "copy": "30 giorni con tutto incluso. Poi GarIQ resta visibile ed esportabile finché non ti abboni nell'app.",
-    "notes": {
-      "title": "Note su utilizzi IA e fatturazione",
-      "items": [
-        {
-          "heading": "Utilizzi IA",
-          "body": "Durante i 30 giorni di prova e mentre sei abbonato, l'IA legge foto e PDF, prepara le voci e risponde sui dati del veicolo. Dopo la prova, senza abbonamento, puoi ancora leggere ed esportare tutto. Modifiche, caricamenti e IA aspettano l'abbonamento."
-        },
-        {
-          "heading": "Decidi tu cosa viene salvato",
-          "body": "GarIQ non salva automaticamente le proposte IA. Controlli ogni proposta e decidi tu se salvarla."
-        },
-        {
-          "heading": "Fatturazione",
-          "body": "L'abbonamento viene addebitato tramite App Store o Google Play del tuo Paese. Questo sito non processa pagamenti."
-        }
-      ]
-    },
-    "popularBadge": "Il più flessibile",
-    "cta": "Scarica GarIQ",
-    "tiers": [
-      {
-        "id": "pro",
-        "name": "GarIQ",
-        "price": "CHF 4.90 / mese · CHF 34.90 / anno",
-        "description": "30 giorni con tutto incluso. Poi GarIQ resta visibile ed esportabile finché non ti abboni su App Store o Google Play.",
-        "badge": "Prova 30 giorni",
-        "featured": true,
-        "highlights": [
-          "Garage e veicoli senza limite",
-          "Condividi un garage con fino a 5 membri",
-          "Smart Scan, Smart Insert e Ask",
-          "Passaporto veicolo in PDF",
-          "2 GB per foto e documenti",
-          "Scarica i tuoi dati quando vuoi",
-          "Dopo la prova il libretto resta leggibile"
-        ]
-      }
-    ]
-  },
   "download": {
     "label": "Download",
     "title": "GarIQ sul telefono",
@@ -731,8 +687,7 @@
     "title": "Quando vuoi tu.",
     "copy": "Inizia la prova di 30 giorni. L'IA prepara — confermi tu ogni salvataggio.",
     "microTrust": "IT / DE / EN · Checkout solo in app · Nessun autosave IA",
-    "ctaPrimary": "Scarica GarIQ",
-    "ctaSecondary": "Vedi i piani"
+    "ctaPrimary": "Scarica GarIQ"
   },
   "footer": {
     "copyright": "© {year} GarIQ. Tutti i diritti riservati.",
@@ -771,7 +726,7 @@
         },
         {
           "title": "Condivisione tra utenti",
-          "body": "GarIQ è multiutente per progettazione all’interno di un garage che Lei controlla:\n\n- **Condivisione del garage** — se invita qualcuno a un garage (sui piani che includono la condivisione), i membri possono vedere e lavorare sui veicoli e sulla cronologia in quello spazio condiviso secondo i ruoli previsti dal prodotto.\n- **Cessione del veicolo** — quando trasferisce un veicolo a un altro utente GarIQ tramite il flusso di cessione in-app, un sottoinsieme consentito della cronologia di quel veicolo viene copiato all’acquirente come descritto nell’app.\n\nNon vendiamo i Suoi dati personali."
+          "body": "GarIQ è multiutente per progettazione all’interno di un garage che Lei controlla:\n\n- **Condivisione del garage** — se invita qualcuno a un garage, i membri possono vedere e lavorare sui veicoli e sulla cronologia in quello spazio condiviso secondo i ruoli previsti dal prodotto.\n- **Cessione del veicolo** — quando trasferisce un veicolo a un altro utente GarIQ tramite il flusso di cessione in-app, un sottoinsieme consentito della cronologia di quel veicolo viene copiato all’acquirente come descritto nell’app.\n\nNon vendiamo i Suoi dati personali."
         },
         {
           "title": "Conservazione, luogo e retention",
@@ -828,7 +783,7 @@
         },
         {
           "title": "Piani e fatturazione",
-          "body": "I piani a pagamento, i rinnovi, le cancellazioni e i rimborsi sono gestiti **solo** tramite **Apple App Store** o **Google Play**, insieme al nostro fornitore di entitlement **RevenueCat**. Acquisti e gestisca gli abbonamenti nell’account dello store.\n\n**gariq.app non riscuote pagamenti e non vende abbonamenti sul sito.** Non possiamo emettere rimborsi App Store o Play; li richieda ad Apple o Google.\n\nLe funzioni di piano mostrate nell’app possono cambiare. Il presente documento non ripete i limiti numerici di piano — sono nell’app e nella sezione piani del marketing."
+          "body": "I piani a pagamento, i rinnovi, le cancellazioni e i rimborsi sono gestiti **solo** tramite **Apple App Store** o **Google Play**, insieme al nostro fornitore di entitlement **RevenueCat**. Acquisti e gestisca gli abbonamenti nell’account dello store.\n\n**gariq.app non riscuote pagamenti e non vende abbonamenti sul sito.** Non possiamo emettere rimborsi App Store o Play; li richieda ad Apple o Google.\n\nLe funzioni di piano mostrate nell’app possono cambiare. Il presente documento non ripete i limiti numerici — sono nell’app."
         },
         {
           "title": "Uso corretto e usi vietati",
@@ -836,7 +791,7 @@
         },
         {
           "title": "Garage condivisi e cessione del veicolo",
-          "body": "Sui piani che includono la condivisione, gli inviti al garage consentono ad altri utenti GarIQ di accedere a veicoli e cronologia secondo i ruoli in-app. È responsabile di chi invita e dei dati che possono vedere.\n\nLa **cessione del veicolo** trasferisce un sottoinsieme consentito della cronologia di un veicolo a un altro utente come descritto nell’app. Ove l’app presenti un passaggio come definitivo, lo tratti come **irreversibile** a fini pratici — verifichi con attenzione prima di confermare."
+          "body": "Gli inviti al garage consentono ad altri utenti GarIQ di accedere a veicoli e cronologia secondo i ruoli in-app. È responsabile di chi invita e dei dati che possono vedere.\n\nLa **cessione del veicolo** trasferisce un sottoinsieme consentito della cronologia di un veicolo a un altro utente come descritto nell’app. Ove l’app presenti un passaggio come definitivo, lo tratti come **irreversibile** a fini pratici — verifichi con attenzione prima di confermare."
         },
         {
           "title": "Disponibilità, modifiche e cessazione",

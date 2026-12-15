@@ -4,7 +4,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import ProblemSection from "@/components/ProblemSection";
 import AskWalkthroughSection from "@/components/AskWalkthroughSection";
-import PlansExplainer from "@/components/PlansExplainer";
+import DownloadSection from "@/components/DownloadSection";
 import Faq from "@/components/Faq";
 import Footer from "@/components/Footer";
 import SkipLink from "@/components/SkipLink";
@@ -37,8 +37,8 @@ export default async function HomePage({ params }: PageProps) {
         <Hero />
         <ProblemSection />
         <AskWalkthroughSection />
-        <PlansExplainer />
         <Faq />
+        <DownloadSection />
       </main>
 
       <Footer />

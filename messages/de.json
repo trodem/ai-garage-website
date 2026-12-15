@@ -13,7 +13,6 @@
     "homeAria": "GarIQ Startseite",
     "navFeatures": "Funktionen",
     "navAsk": "Fragen & erfassen",
-    "navPlans": "Tarife",
     "navFaq": "FAQ",
     "toggleThemeAria": "Dunkelmodus umschalten",
     "openMenuAria": "Menü öffnen",
@@ -593,49 +592,6 @@
       }
     ]
   },
-  "plans": {
-    "label": "GarIQ",
-    "title": "Ein Abo. Deine Daten bleiben deine.",
-    "copy": "30 Tage mit allem inklusive. Danach bleibt GarIQ sichtbar und exportierbar, bis du in der App abonnierst.",
-    "notes": {
-      "title": "Hinweise zu KI-Nutzungen & Abrechnung",
-      "items": [
-        {
-          "heading": "KI-Nutzungen",
-          "body": "Während der 30 Tage Probe und solange du abonniert bist, liest die KI Fotos und PDFs, bereitet Einträge vor und beantwortet Fragen zu deinen Fahrzeugdaten. Nach der Probe, ohne Abo, kannst du alles weiter lesen und exportieren. Änderungen, Uploads und KI warten auf das Abo."
-        },
-        {
-          "heading": "Du entscheidest, was gespeichert wird",
-          "body": "GarIQ speichert KI-Vorschläge nicht automatisch. Du prüfst jeden Vorschlag und entscheidest selbst, ob er gespeichert wird."
-        },
-        {
-          "heading": "Abrechnung",
-          "body": "Das Abonnement wird über den App Store oder Google Play deines Landes abgerechnet. Diese Website verarbeitet keine Zahlungen."
-        }
-      ]
-    },
-    "popularBadge": "Am flexibelsten",
-    "cta": "GarIQ laden",
-    "tiers": [
-      {
-        "id": "pro",
-        "name": "GarIQ",
-        "price": "CHF 4.90 / Monat · CHF 34.90 / Jahr",
-        "description": "30 Tage mit allem inklusive. Danach bleibt GarIQ sichtbar und exportierbar, bis du im App Store oder bei Google Play abonnierst.",
-        "badge": "30 Tage Probe",
-        "featured": true,
-        "highlights": [
-          "Garagen und Fahrzeuge ohne Limit",
-          "Eine Garage mit bis zu 5 Mitgliedern teilen",
-          "Smart Scan, Smart Insert und Ask",
-          "Fahrzeugpass als PDF",
-          "2 GB für Fotos und Dokumente",
-          "Daten jederzeit herunterladen",
-          "Nach der Probe bleibt das Fahrtenbuch lesbar"
-        ]
-      }
-    ]
-  },
   "download": {
     "label": "Download",
     "title": "GarIQ aufs Smartphone",
@@ -731,8 +687,7 @@
     "title": "Bereit, wenn du es bist.",
     "copy": "Starte die 30-Tage-Probe. KI entwirft — du bestätigst jedes Speichern.",
     "microTrust": "IT / DE / EN · Checkout nur in der App · Kein KI-Autosave",
-    "ctaPrimary": "GarIQ laden",
-    "ctaSecondary": "Tarife ansehen"
+    "ctaPrimary": "GarIQ laden"
   },
   "footer": {
     "copyright": "© {year} GarIQ. Alle Rechte vorbehalten.",
@@ -771,7 +726,7 @@
         },
         {
           "title": "Weitergabe zwischen Nutzern",
-          "body": "GarIQ ist innerhalb einer von Ihnen kontrollierten Garage von Grund auf mehrmandantenfähig:\n\n- **Garagen-Freigabe** — wenn Sie jemanden in eine Garage einladen (bei Plänen mit Freigabe), können Mitglieder die Fahrzeuge und die Historie in diesem gemeinsamen Raum gemäß den vom Produkt vorgesehenen Rollen sehen und bearbeiten.\n- **Fahrzeugzession** — wenn Sie ein Fahrzeug über den In-App-Zessionsablauf an einen anderen GarIQ-Nutzer übertragen, wird eine freigegebene Teilmenge der Historie dieses Fahrzeugs an den Käufer kopiert, wie in der App beschrieben.\n\nWir verkaufen Ihre personenbezogenen Daten nicht."
+          "body": "GarIQ ist innerhalb einer von Ihnen kontrollierten Garage von Grund auf mehrmandantenfähig:\n\n- **Garagen-Freigabe** — wenn Sie jemanden in eine Garage einladen, können Mitglieder die Fahrzeuge und die Historie in diesem gemeinsamen Raum gemäß den vom Produkt vorgesehenen Rollen sehen und bearbeiten.\n- **Fahrzeugzession** — wenn Sie ein Fahrzeug über den In-App-Zessionsablauf an einen anderen GarIQ-Nutzer übertragen, wird eine freigegebene Teilmenge der Historie dieses Fahrzeugs an den Käufer kopiert, wie in der App beschrieben.\n\nWir verkaufen Ihre personenbezogenen Daten nicht."
         },
         {
           "title": "Speicherung, Ort und Aufbewahrung",
@@ -828,7 +783,7 @@
         },
         {
           "title": "Pläne und Abrechnung",
-          "body": "Kostenpflichtige Pläne, Verlängerungen, Kündigungen und Rückerstattungen laufen **ausschließlich** über den **Apple App Store** oder **Google Play**, zusammen mit unserem Berechtigungsanbieter **RevenueCat**. Kaufen und verwalten Sie Abonnements in Ihrem Store-Konto.\n\n**gariq.app nimmt keine Zahlungen entgegen und verkauft keine Abonnements auf der Website.** Wir können keine App-Store- oder Play-Rückerstattungen ausstellen; beantragen Sie diese bei Apple oder Google.\n\nIn der App gezeigte Planfunktionen können sich ändern. Dieses Dokument wiederholt keine numerischen Planlimits — diese stehen in der App und im Marketing-Bereich zu den Plänen."
+          "body": "Kostenpflichtige Pläne, Verlängerungen, Kündigungen und Rückerstattungen laufen **ausschließlich** über den **Apple App Store** oder **Google Play**, zusammen mit unserem Berechtigungsanbieter **RevenueCat**. Kaufen und verwalten Sie Abonnements in Ihrem Store-Konto.\n\n**gariq.app nimmt keine Zahlungen entgegen und verkauft keine Abonnements auf der Website.** Wir können keine App-Store- oder Play-Rückerstattungen ausstellen; beantragen Sie diese bei Apple oder Google.\n\nIn der App gezeigte Planfunktionen können sich ändern. Dieses Dokument wiederholt keine numerischen Planlimits — diese stehen in der App."
         },
         {
           "title": "Faire Nutzung und verbotene Nutzung",
@@ -836,7 +791,7 @@
         },
         {
           "title": "Gemeinsame Garagen und Fahrzeugzession",
-          "body": "Bei Plänen mit Freigabe ermöglichen Garagen-Einladungen anderen GarIQ-Nutzern den Zugang zu Fahrzeugen und Historie gemäß den In-App-Rollen. Sie sind dafür verantwortlich, wen Sie einladen und welche Daten diese sehen können.\n\nDie **Fahrzeugzession** überträgt eine freigegebene Teilmenge der Historie eines Fahrzeugs an einen anderen Nutzer, wie in der App beschrieben. Wo die App einen Schritt als endgültig darstellt, behandeln Sie ihn praktisch als **unwiderruflich** — prüfen Sie sorgfältig, bevor Sie bestätigen."
+          "body": "Garagen-Einladungen ermöglichen anderen GarIQ-Nutzern den Zugang zu Fahrzeugen und Historie gemäß den In-App-Rollen. Sie sind dafür verantwortlich, wen Sie einladen und welche Daten diese sehen können.\n\nDie **Fahrzeugzession** überträgt eine freigegebene Teilmenge der Historie eines Fahrzeugs an einen anderen Nutzer, wie in der App beschrieben. Wo die App einen Schritt als endgültig darstellt, behandeln Sie ihn praktisch als **unwiderruflich** — prüfen Sie sorgfältig, bevor Sie bestätigen."
         },
         {
           "title": "Verfügbarkeit, Änderungen und Beendigung",

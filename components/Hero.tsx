@@ -41,7 +41,7 @@ export default async function Hero() {
 
           <div className="hero-grid-cta flex flex-col items-center gap-3 sm:flex-row lg:justify-start">
             <MagneticButton
-              href="#plans"
+              href="#download"
               className="btn-brand btn-shine inline-flex min-h-11 min-w-[11rem] items-center justify-center rounded-full px-8 py-3.5 text-base font-semibold text-white"
             >
               {t("ctaPrimary")}

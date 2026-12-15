@@ -31,12 +31,6 @@ export default async function FinalCta() {
             >
               {t("ctaPrimary")}
             </MagneticButton>
-            <a
-              href="#plans"
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/5"
-            >
-              {t("ctaSecondary")}
-            </a>
           </div>
         </div>
       </div>

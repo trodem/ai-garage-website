@@ -13,7 +13,6 @@
     "homeAria": "GarIQ home",
     "navFeatures": "Features",
     "navAsk": "Ask & log",
-    "navPlans": "Plans",
     "navFaq": "FAQ",
     "toggleThemeAria": "Toggle dark mode",
     "openMenuAria": "Open menu",
@@ -593,49 +592,6 @@
       }
     ]
   },
-  "plans": {
-    "label": "GarIQ",
-    "title": "One subscription. Your data stays yours.",
-    "copy": "30 days with everything included. After that GarIQ stays visible and exportable until you subscribe in the app.",
-    "notes": {
-      "title": "Notes on AI uses & billing",
-      "items": [
-        {
-          "heading": "AI uses",
-          "body": "During the 30-day trial and while you are subscribed, AI can read photos and PDFs, prepare entries, and answer questions about your vehicle. After the trial, without a subscription, you can still read and export everything. New changes, uploads, and AI wait until you subscribe."
-        },
-        {
-          "heading": "You decide what is saved",
-          "body": "GarIQ does not save AI suggestions automatically. You review every suggestion and decide yourself whether it is saved."
-        },
-        {
-          "heading": "Billing",
-          "body": "The subscription is billed through the App Store or Google Play for your country. This website does not process payments."
-        }
-      ]
-    },
-    "popularBadge": "Most flexible",
-    "cta": "Download GarIQ",
-    "tiers": [
-      {
-        "id": "pro",
-        "name": "GarIQ",
-        "price": "CHF 4.90 / month · CHF 34.90 / year",
-        "description": "30 days with everything included. Then GarIQ stays visible and exportable until you subscribe in the App Store or Google Play.",
-        "badge": "30-day trial",
-        "featured": true,
-        "highlights": [
-          "Unlimited garages and vehicles",
-          "Share a garage with up to 5 members",
-          "Smart Scan, Smart Insert, and Ask",
-          "Vehicle Passport PDF",
-          "2 GB for photos and documents",
-          "Download your data anytime",
-          "After the trial, your logbook stays readable"
-        ]
-      }
-    ]
-  },
   "download": {
     "label": "Download",
     "title": "Get GarIQ on your phone",
@@ -731,8 +687,7 @@
     "title": "Ready when you are.",
     "copy": "Start a 30-day trial. AI drafts — you confirm every save.",
     "microTrust": "IT / DE / EN · Checkout only in the app · No AI autosave",
-    "ctaPrimary": "Download GarIQ",
-    "ctaSecondary": "View plans"
+    "ctaPrimary": "Download GarIQ"
   },
   "footer": {
     "copyright": "© {year} GarIQ. All rights reserved.",
@@ -771,7 +726,7 @@
         },
         {
           "title": "Sharing between users",
-          "body": "GarIQ is multi-user by design within a garage you control:\n\n- **Garage sharing** — if you invite someone to a garage (on plans that include sharing), members can see and work on the vehicles and history in that shared space according to the roles the product provides.\n- **Vehicle cession** — when you transfer a vehicle to another GarIQ user through the in-app cession flow, an allowlisted subset of that vehicle’s history is copied to the buyer as the product describes in the app.\n\nWe do not sell your personal data."
+          "body": "GarIQ is multi-user by design within a garage you control:\n\n- **Garage sharing** — if you invite someone to a garage, members can see and work on the vehicles and history in that shared space according to the roles the product provides.\n- **Vehicle cession** — when you transfer a vehicle to another GarIQ user through the in-app cession flow, an allowlisted subset of that vehicle’s history is copied to the buyer as the product describes in the app.\n\nWe do not sell your personal data."
         },
         {
           "title": "Storage, location, and retention",
@@ -828,7 +783,7 @@
         },
         {
           "title": "Plans and billing",
-          "body": "Paid plans, renewals, cancellations, and refunds are handled **only** through the **Apple App Store** or **Google Play**, together with our entitlement provider **RevenueCat**. Purchase and manage subscriptions in your store account.\n\n**gariq.app takes no payment and does not sell subscriptions on the website.** We cannot issue App Store or Play refunds; request those through Apple or Google.\n\nPlan features shown in the app may change over time. This document does not restate numeric plan limits — those live in the app and on the marketing plans section."
+          "body": "Paid plans, renewals, cancellations, and refunds are handled **only** through the **Apple App Store** or **Google Play**, together with our entitlement provider **RevenueCat**. Purchase and manage subscriptions in your store account.\n\n**gariq.app takes no payment and does not sell subscriptions on the website.** We cannot issue App Store or Play refunds; request those through Apple or Google.\n\nPlan features shown in the app may change over time. This document does not restate numeric plan limits — those live in the app."
         },
         {
           "title": "Fair use and prohibited use",
@@ -836,7 +791,7 @@
         },
         {
           "title": "Shared garages and vehicle cession",
-          "body": "On plans that include sharing, garage invites let other GarIQ users access vehicles and history according to in-app roles. You are responsible for whom you invite and for the data they can see.\n\n**Vehicle cession** transfers an allowlisted subset of a vehicle’s history to another user as described in the app. Where the app presents a step as final, treat it as **irreversible** for practical purposes — review carefully before confirming."
+          "body": "Garage invites let other GarIQ users access vehicles and history according to in-app roles. You are responsible for whom you invite and for the data they can see.\n\n**Vehicle cession** transfers an allowlisted subset of a vehicle’s history to another user as described in the app. Where the app presents a step as final, treat it as **irreversible** for practical purposes — review carefully before confirming."
         },
         {
           "title": "Availability, changes, and termination",

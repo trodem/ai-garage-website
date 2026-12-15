@@ -33,7 +33,7 @@ Signup and password-recovery emails use `https://gariq.app/auth/callback` (app `
 Copy `.env.example` to `.env.local`:
 
 - `NEXT_PUBLIC_SITE_URL` — production origin for Open Graph and canonical URLs
-- `NEXT_PUBLIC_PLAY_STORE_URL` / `NEXT_PUBLIC_APP_STORE_URL` — when empty, the download section shows **Coming soon**
+- `NEXT_PUBLIC_PLAY_STORE_URL` / `NEXT_PUBLIC_APP_STORE_URL` — public store listing URLs. While both are empty, the download section (`#download`, `components/DownloadSection.tsx`) shows the waitlist email CTA (`NEXT_PUBLIC_WAITLIST_EMAIL`, fallback support address). Set the URLs and rebuild: the store badges appear automatically.
 - `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` — required for `/auth/callback` recovery password form (same Supabase project as the app)
 
 ## Develop

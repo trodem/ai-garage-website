@@ -9,7 +9,6 @@ import LocaleSwitcher from "@/components/LocaleSwitcher";
 const NAV_KEYS = [
   { href: "#problem", key: "navFeatures" as const },
   { href: "#ask", key: "navAsk" as const },
-  { href: "#plans", key: "navPlans" as const },
   { href: "#faq", key: "navFaq" as const },
 ];
 
@@ -87,7 +86,7 @@ export default function Header() {
             <span>{isDark ? "☾" : "☀"}</span>
           </button>
           <a
-            href="#plans"
+            href="#download"
             className="btn-brand btn-shine inline-flex items-center rounded-full px-5 py-2.5 text-sm font-semibold text-white"
           >
             {t("ctaDownload")}
@@ -132,7 +131,7 @@ export default function Header() {
                 {t("themeButton")}
               </button>
               <a
-                href="#plans"
+                href="#download"
                 onClick={closeMenu}
                 className="btn-brand btn-shine inline-flex items-center rounded-full px-4 py-2 text-sm font-semibold text-white"
               >
