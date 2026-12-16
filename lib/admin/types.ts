@@ -2,7 +2,8 @@
 
 export interface AdminActionRow {
   id: string;
-  actor_user_id: string;
+  /** `null` once the actor's account was deleted (FK is `ON DELETE SET NULL`, ADR-116). */
+  actor_user_id: string | null;
   actor_email: string | null;
   action: string;
   target_user_id: string | null;

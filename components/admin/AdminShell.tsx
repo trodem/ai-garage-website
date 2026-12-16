@@ -8,6 +8,7 @@ import {
   adminFetch,
   clearSession,
   getSession,
+  signOutEverywhere,
   subscribeSession,
 } from "@/lib/admin/session";
 import AdminLoginForm from "./AdminLoginForm";
@@ -77,7 +78,8 @@ export default function AdminShell({ children }: Props) {
 
   const handleSignOut = () => {
     setDrawerOpen(false);
-    clearSession();
+    // Revokes the account's sessions on the server, then clears the stored one.
+    void signOutEverywhere();
   };
 
   if (status === "booting") {

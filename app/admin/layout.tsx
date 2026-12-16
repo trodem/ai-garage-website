@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Manrope, Space_Grotesk } from "next/font/google";
+import { headers } from "next/headers";
 import "../globals.css";
 
 const manrope = Manrope({
@@ -28,8 +29,14 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-/** Private console: own `<html>`, no marketing chrome, no next-intl (middleware never matches /admin). */
-export default function AdminLayout({ children }: { children: React.ReactNode }) {
+/**
+ * Private console: own `<html>`, no marketing chrome, no next-intl.
+ * Middleware gives `/admin/*` a per-request CSP nonce (ADR-116); reading it here makes the pages
+ * dynamic, which costs nothing because they are thin client shells.
+ */
+export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+
   return (
     <html
       lang="en"
@@ -39,7 +46,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <head>
         <meta name="theme-color" content="#0b1020" />
         <meta name="color-scheme" content="dark light" />
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="bg-white font-sans text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
         {children}

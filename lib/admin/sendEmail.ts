@@ -24,6 +24,9 @@ export async function sendAdminEmail(input: {
     if (response.status === 400) {
       return { ok: false, message: "Recipient, subject and message are all required." };
     }
+    if (response.status === 429) {
+      return { ok: false, message: "Hourly email limit reached. Try again later." };
+    }
     if (response.status === 502) {
       return { ok: false, message: "The email provider rejected the message. Nothing was sent." };
     }

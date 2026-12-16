@@ -1,4 +1,8 @@
 import { AdminMessageEmail } from '@/emails/AdminMessageEmail';
+import {
+  ADMIN_EMAIL_HOURLY_CAP,
+  ADMIN_EMAIL_RETRY_AFTER_SECONDS,
+} from '@/lib/admin/limits';
 import { authFailureResponse, authorizeAdminRequest } from '@/lib/admin/serverAuth';
 import { getSupabaseServiceClient } from '@/lib/admin/supabaseServiceClient';
 import { render } from '@react-email/render';
@@ -23,6 +27,32 @@ export async function POST(request: Request) {
   const auth = await authorizeAdminRequest(request);
   if (!auth.ok) {
     return authFailureResponse(auth);
+  }
+
+  // Per-admin cap (rolling hour), counted from the audit log and checked before any Resend call,
+  // so a stolen session cannot relay mass mail through the verified sender domain.
+  const since = new Date(Date.now() - 60 * 60_000).toISOString();
+  const { count: sentLastHour, error: countError } = await getSupabaseServiceClient()
+    .from('admin_actions')
+    .select('id', { count: 'exact', head: true })
+    .eq('actor_user_id', auth.userId)
+    .eq('action', 'email_sent')
+    .gte('created_at', since);
+  if (countError) {
+    console.error('admin_email_cap_count_failed', {
+      message: countError.message,
+      code: countError.code,
+    });
+    return NextResponse.json({ error: 'Query failed' }, { status: 500 });
+  }
+  if ((sentLastHour ?? 0) >= ADMIN_EMAIL_HOURLY_CAP) {
+    return NextResponse.json(
+      { error: 'Rate limit exceeded' },
+      {
+        status: 429,
+        headers: { 'Retry-After': String(ADMIN_EMAIL_RETRY_AFTER_SECONDS) },
+      },
+    );
   }
 
   const resendKey = process.env.RESEND_API_KEY;

@@ -1,6 +1,7 @@
 import createMiddleware from "next-intl/middleware";
 import { type NextRequest, NextResponse } from "next/server";
 import { routing } from "./i18n/routing";
+import { adminSecurityResponse } from "./lib/admin/adminMiddleware";
 import {
   isServerAuthCallbackAllowed,
   type AuthCallbackSearchParams,
@@ -34,6 +35,11 @@ export function shouldMiddlewareRedirectAuthCallback(searchParams: URLSearchPara
 export default function middleware(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
 
+  // Admin console (ADR-116): nonce CSP only; never reaches next-intl or marketing logic.
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+    return adminSecurityResponse(request);
+  }
+
   if (pathname === "/auth/callback") {
     if (shouldMiddlewareRedirectAuthCallback(searchParams)) {
       return NextResponse.redirect(new URL("/en", request.url));
@@ -57,5 +63,6 @@ export const config = {
     "/contact",
     "/(de|en|it)/:path*",
     "/auth/callback",
+    "/admin/:path*",
   ],
 };

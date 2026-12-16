@@ -1,6 +1,6 @@
 # Admin console v1 (private section of gariq.app)
 
-**Status:** code complete, verified locally (2026-12-16) — sec-auditor PASS_WITH_NOTES (recipient restricted to existing users + single-line subject fixed; rest in app-repo j-space); migration applied to production and owner admin seeded; committed and pushed 2026-12-16 on owner request.
+**Status:** (hardened by `admin-console-mfa.md`: `aal2` required, sign-out revokes, middleware now has an admin branch) code complete, verified locally (2026-12-16) — sec-auditor PASS_WITH_NOTES (recipient restricted to existing users + single-line subject fixed; rest in app-repo j-space); migration applied to production and owner admin seeded; committed and pushed 2026-12-16 on owner request.
 
 ## Goal
 

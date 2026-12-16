@@ -7,6 +7,7 @@
     "dev:clean": "node -e \"require('fs').rmSync('.next',{recursive:true,force:true})\" && npm run dev",
     "build": "cross-env NODE_OPTIONS=\"--require ./scripts/patch-readlink.cjs\" next build",
     "start": "cross-env NODE_OPTIONS=\"--require ./scripts/patch-readlink.cjs\" next start",
+    "test:admin": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"lib/admin/*.test.mts\"",
     "lint": "next lint"
   },
   "dependencies": {

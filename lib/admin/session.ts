@@ -115,6 +115,32 @@ export async function signIn(
   };
 }
 
+/**
+ * Signs out for real: revokes every session of the account on the server
+ * (`scope: "global"`, the console has a single operator), then clears the stored session.
+ * The browser client does not persist sessions, so the stored tokens are loaded into it first.
+ * The stored session is ALWAYS cleared, even when the network call fails.
+ */
+export async function signOutEverywhere(): Promise<void> {
+  const session = getSession();
+  try {
+    if (session) {
+      const supabase = getSupabaseBrowserClient();
+      const { error } = await supabase.auth.setSession({
+        access_token: session.access_token,
+        refresh_token: session.refresh_token,
+      });
+      if (!error) {
+        await supabase.auth.signOut({ scope: "global" });
+      }
+    }
+  } catch {
+    // Network failure: the local session is still dropped below.
+  } finally {
+    clearSession();
+  }
+}
+
 /** Returns a session with a fresh access token, or `null` (and clears storage) when it cannot be refreshed. */
 export async function refreshIfNeeded(): Promise<AdminSession | null> {
   const session = getSession();
