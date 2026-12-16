@@ -165,7 +165,12 @@ Deviations from the brief (none change a decision):
 5. A real Resend delivery could not be verified locally (no key in the local env); the recipient lookup, cap and subject checks were. The first real send is owner step O7.
 6. `next build` intermittently fails locally on the `next/font/google` fetch (2 of 7 runs, passes on retry; network, not code).
 
-Next action: close-out specialists (`@gatekeeper`, `@sec-auditor`, `@docs-keeper`, `@judge`), then print the commit messages and stop. The owner starts step 15 at O1 with his explicit OK per item.
+owner-observed O1: "mailbox demtro.dev@proton.me, password in a password manager, authenticator ready" — 2026-12-16
+owner-observed O2 (owner OK, coder ran `supabase db push --linked --yes` after a dry-run listing only that migration; read-only SQL check on gariq-production): actor_user_id nullable = YES; FK confdeltype = n; the four admin_* RPCs proconfig = search_path=public, pg_temp; anon/authenticated EXECUTE = false, service_role = true; active platform_admins rows = 1 — 2026-12-16
+
+owner-observed O4 (owner ran `node scripts/admin-account.mts create --email demtro.dev@proton.me` in his own shell, key via hidden prompt, then removed it; read-only SQL check on gariq-production): auth.users row demtro.dev@proton.me confirmed; platform_admins row user_id 78111db5-3b1e-47fe-b2d9-eb194f25a582, note "dedicated admin (MFA)", revoked_at NULL, 0 factors; old demtrodev@gmail.com row still active — 2026-12-16
+
+Next action (historical, superseded by the cutover): close-out specialists (`@gatekeeper`, `@sec-auditor`, `@docs-keeper`, `@judge`), then print the commit messages and stop. The owner starts step 15 at O1 with his explicit OK per item.
 
 ## Verification
 
