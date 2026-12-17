@@ -242,23 +242,77 @@ async function main(): Promise<void> {
     fail(`could not rotate the password: ${updateError.message}`);
   }
 
-  const logout = await fetch(
-    `${new URL(url).origin}/auth/v1/admin/users/${matchedUserId}/logout?scope=global`,
-    {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${serviceKey}`,
-        apikey: serviceKey,
-      },
-    },
-  );
-  if (logout.status !== 204) {
+  const revoked = await revokeSessionsAfterRotate({
+    origin: new URL(url).origin,
+    serviceKey,
+    userId: matchedUserId,
+    email,
+    password,
+  });
+  if (revoked !== 204) {
     process.stderr.write(
-      `password was rotated but existing sessions were not revoked: HTTP ${logout.status}\n`,
+      `password was rotated but existing sessions were not revoked: HTTP ${revoked}\n`,
     );
     process.exit(1);
   }
   process.stdout.write(`Password rotated for ${email}.\n`);
+}
+
+/**
+ * Prefer the admin logout route. Local GoTrue v2.197 has no such route (plain
+ * "404 page not found"). In that case sign in with the password just set and
+ * call the user global logout, which revokes every session for that user.
+ */
+async function revokeSessionsAfterRotate(input: {
+  origin: string;
+  serviceKey: string;
+  userId: string;
+  email: string;
+  password: string;
+}): Promise<number> {
+  const adminLogout = await fetch(
+    `${input.origin}/auth/v1/admin/users/${input.userId}/logout?scope=global`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${input.serviceKey}`,
+        apikey: input.serviceKey,
+      },
+    },
+  );
+  if (adminLogout.status === 204) {
+    return 204;
+  }
+  const adminBody = await adminLogout.text();
+  const routeMissing = adminLogout.status === 404 && adminBody.includes("page not found");
+  if (!routeMissing) {
+    return adminLogout.status;
+  }
+
+  const signIn = await fetch(`${input.origin}/auth/v1/token?grant_type=password`, {
+    method: "POST",
+    headers: {
+      apikey: input.serviceKey,
+      Authorization: `Bearer ${input.serviceKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ email: input.email, password: input.password }),
+  });
+  if (!signIn.ok) {
+    return signIn.status;
+  }
+  const signedIn = (await signIn.json()) as { access_token?: string };
+  if (!signedIn.access_token) {
+    return 401;
+  }
+  const logout = await fetch(`${input.origin}/auth/v1/logout?scope=global`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${signedIn.access_token}`,
+      apikey: input.serviceKey,
+    },
+  });
+  return logout.status;
 }
 
 main().catch((err: unknown) => {
