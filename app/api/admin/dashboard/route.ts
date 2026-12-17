@@ -4,8 +4,6 @@ import {
   authorizeAdminRequest,
   queryFailed,
 } from "@/lib/admin/serverAuth";
-import { getSupabaseServiceClient } from "@/lib/admin/supabaseServiceClient";
-
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
@@ -14,11 +12,11 @@ export async function GET(request: Request) {
     return authFailureResponse(auth);
   }
 
-  const { data, error } = await getSupabaseServiceClient().rpc(
-    "admin_dashboard_metrics",
+  const { data, error, status } = await auth.client.rpc(
+    "admin_console_dashboard_metrics",
   );
   if (error) {
-    return queryFailed("admin_dashboard_metrics", error);
+    return queryFailed("admin_console_dashboard_metrics", error, status);
   }
 
   return NextResponse.json(data);

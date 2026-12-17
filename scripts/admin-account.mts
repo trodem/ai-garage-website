@@ -1,5 +1,6 @@
 /**
  * Owner-run tool for the dedicated admin console account (ADR-116, brief admin-console-mfa).
+ * This script is the only service-role user (ADR-117): the console itself runs on the admin's own token.
  *
  *   node scripts/admin-account.mts create --email <address>
  *   node scripts/admin-account.mts rotate --email <address>
@@ -200,34 +201,32 @@ async function main(): Promise<void> {
   }
 
   // rotate: only for an ACTIVE platform admin.
-  const { data: lookup, error: lookupError } = await client.rpc("admin_list_users", {
-    p_search: email,
-    p_limit: 5,
-    p_offset: 0,
-  });
-  if (lookupError) {
-    fail(`user lookup failed: ${lookupError.message}`);
-  }
-  const rows = (lookup as { rows?: { user_id: string; email: string | null }[] } | null)?.rows ?? [];
-  const match = rows.find((row) => row.email?.toLowerCase() === email);
-  if (!match) {
-    fail("no account with that email");
-  }
-
-  const { data: adminRow, error: adminLookupError } = await client
+  // The admin list is tiny: read the active rows and match the email through the auth admin API
+  // (no admin_* RPC: after ADR-117 phase 2 this script has no EXECUTE on them).
+  const { data: adminRows, error: adminLookupError } = await client
     .from("platform_admins")
     .select("user_id")
-    .eq("user_id", match.user_id)
-    .is("revoked_at", null)
-    .maybeSingle();
+    .is("revoked_at", null);
   if (adminLookupError) {
     fail(`admin lookup failed: ${adminLookupError.message}`);
   }
-  if (!adminRow) {
-    fail("that account is not an active platform admin; refusing to change its password");
+
+  let matchedUserId: string | null = null;
+  for (const row of adminRows ?? []) {
+    const { data: userData, error: userError } = await client.auth.admin.getUserById(row.user_id);
+    if (userError) {
+      fail(`user lookup failed: ${userError.message}`);
+    }
+    if (userData.user?.email?.toLowerCase() === email) {
+      matchedUserId = userData.user.id;
+      break;
+    }
+  }
+  if (!matchedUserId) {
+    fail("no active platform admin with that email; refusing to change its password");
   }
 
-  const { error: updateError } = await client.auth.admin.updateUserById(match.user_id, { password });
+  const { error: updateError } = await client.auth.admin.updateUserById(matchedUserId, { password });
   if (updateError) {
     fail(`could not rotate the password: ${updateError.message}`);
   }

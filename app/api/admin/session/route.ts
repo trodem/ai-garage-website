@@ -4,8 +4,6 @@ import {
   authorizeAdminRequest,
   queryFailed,
 } from "@/lib/admin/serverAuth";
-import { getSupabaseServiceClient } from "@/lib/admin/supabaseServiceClient";
-
 export const dynamic = "force-dynamic";
 
 /** Restores the signed-in admin identity (used by the sidebar). */
@@ -24,11 +22,9 @@ export async function POST(request: Request) {
     return authFailureResponse(auth);
   }
 
-  const { error } = await getSupabaseServiceClient()
-    .from("admin_actions")
-    .insert({ actor_user_id: auth.userId, action: "admin_sign_in" });
+  const { error, status } = await auth.client.rpc("admin_console_record_sign_in");
   if (error) {
-    return queryFailed("admin_sign_in_log", error);
+    return queryFailed("admin_console_record_sign_in", error, status);
   }
 
   return NextResponse.json({ userId: auth.userId, email: auth.email });

@@ -2,6 +2,8 @@
 
 **Status:** (hardened by `admin-console-mfa.md`: `aal2` required, sign-out revokes, middleware now has an admin branch) code complete, verified locally (2026-12-16) — sec-auditor PASS_WITH_NOTES (recipient restricted to existing users + single-line subject fixed; rest in app-repo j-space); migration applied to production and owner admin seeded; committed and pushed 2026-12-16 on owner request.
 
+**Status update (2026-12-16):** the console no longer uses the `service_role` key; it runs on the admin's own token with the access decision in the database (app ADR-117, brief `admin-console-no-service-role` in the app repo; phase 1 implemented, production rollout owner-gated).
+
 ## Goal
 
 A private, English-only admin console at `gariq.app/admin` (own layout, left sidebar, Cloudflare Turnstile login) so the owner can read platform metrics, browse users, open one user, and send a transactional email to one user. Data is read server-side with a service-role Supabase client; access is granted only by a row in the new `platform_admins` table.

@@ -3,8 +3,7 @@ import {
   ADMIN_EMAIL_HOURLY_CAP,
   ADMIN_EMAIL_RETRY_AFTER_SECONDS,
 } from '@/lib/admin/limits';
-import { authFailureResponse, authorizeAdminRequest } from '@/lib/admin/serverAuth';
-import { getSupabaseServiceClient } from '@/lib/admin/supabaseServiceClient';
+import { authFailureResponse, authorizeAdminRequest, queryFailed } from '@/lib/admin/serverAuth';
 import { render } from '@react-email/render';
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
@@ -29,23 +28,18 @@ export async function POST(request: Request) {
     return authFailureResponse(auth);
   }
 
-  // Per-admin cap (rolling hour), counted from the audit log and checked before any Resend call,
-  // so a stolen session cannot relay mass mail through the verified sender domain.
-  const since = new Date(Date.now() - 60 * 60_000).toISOString();
-  const { count: sentLastHour, error: countError } = await getSupabaseServiceClient()
-    .from('admin_actions')
-    .select('id', { count: 'exact', head: true })
-    .eq('actor_user_id', auth.userId)
-    .eq('action', 'email_sent')
-    .gte('created_at', since);
+  // Per-admin cap (rolling hour), counted from the audit log by the database and checked before
+  // any Resend call, so a stolen session cannot relay mass mail through the verified sender domain.
+  const client = auth.client;
+  const {
+    data: sentLastHour,
+    error: countError,
+    status: countStatus,
+  } = await client.rpc('admin_console_email_sends_last_hour');
   if (countError) {
-    console.error('admin_email_cap_count_failed', {
-      message: countError.message,
-      code: countError.code,
-    });
-    return NextResponse.json({ error: 'Query failed' }, { status: 500 });
+    return queryFailed('admin_email_cap_count', countError, countStatus);
   }
-  if ((sentLastHour ?? 0) >= ADMIN_EMAIL_HOURLY_CAP) {
+  if (((sentLastHour as number | null) ?? 0) >= ADMIN_EMAIL_HOURLY_CAP) {
     return NextResponse.json(
       { error: 'Rate limit exceeded' },
       {
@@ -82,18 +76,17 @@ export async function POST(request: Request) {
   const { to, subject, body } = parsed.data;
 
   // Recipient must be an existing GarIQ user (exact email match); never a free-form address.
-  const client = getSupabaseServiceClient();
-  const { data: lookup, error: lookupError } = await client.rpc('admin_list_users', {
+  const {
+    data: lookup,
+    error: lookupError,
+    status: lookupStatus,
+  } = await client.rpc('admin_console_list_users', {
     p_search: to,
     p_limit: 5,
     p_offset: 0,
   });
   if (lookupError) {
-    console.error('admin_target_lookup_failed', {
-      message: lookupError.message,
-      code: lookupError.code,
-    });
-    return NextResponse.json({ error: 'Query failed' }, { status: 500 });
+    return queryFailed('admin_target_lookup', lookupError, lookupStatus);
   }
   const matches = (lookup as { rows?: { user_id: string; email: string }[] } | null)?.rows;
   const targetUserId =
@@ -118,11 +111,11 @@ export async function POST(request: Request) {
 
   const resendId = data?.id ?? null;
 
-  const { error: logError } = await client.from('admin_actions').insert({
-    actor_user_id: auth.userId,
-    action: 'email_sent',
-    target_user_id: targetUserId,
-    metadata: { to, subject, resend_id: resendId },
+  const { error: logError } = await client.rpc('admin_console_record_email_sent', {
+    p_target_user_id: targetUserId,
+    p_to: to,
+    p_subject: subject,
+    p_resend_id: resendId,
   });
   if (logError) {
     // The email already went out: still report success, but record the logging failure.

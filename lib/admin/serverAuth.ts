@@ -1,18 +1,27 @@
+import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
-import { meetsAal2, readAuthAssurance } from "./assurance";
-import { DENIAL_DEDUPE_MINUTES } from "./limits";
 import {
   AdminConfigError,
-  getSupabaseServiceClient,
-} from "./supabaseServiceClient";
+  createAdminUserClient,
+  readAdminSupabaseConfig,
+} from "./supabaseUserClient";
 
 export type AdminIdentity = {
   userId: string;
   email: string;
 };
 
+/** A request that passed {@link authorizeAdminRequest}: the identity plus a client acting as that admin. */
+export type AdminAuthSuccess = AdminIdentity & {
+  ok: true;
+  /** The validated Supabase user (read from the verified token; used for factors). */
+  user: User;
+  /** Per-request client carrying the admin's own token (never the service-role key). */
+  client: SupabaseClient;
+};
+
 export type AdminAuthResult =
-  | ({ ok: true } & AdminIdentity)
+  | AdminAuthSuccess
   | { ok: false; status: 401 | 403 | 500; reason?: "mfa_required" };
 
 export function unauthorized(): NextResponse {
@@ -49,11 +58,20 @@ export function authFailureResponse(
   return serverMisconfigured();
 }
 
-/** Logs a failed admin query (message + code only) and returns a generic 500. */
+/**
+ * Maps a failed admin query to its response. The database enforces access (ADR-117), so a
+ * refusal can still surface here: HTTP 401 (token no longer valid) → 401, SQLSTATE `42501`
+ * (not an active aal2 admin) → 403 `Not authorized`. Anything else is logged (message + code
+ * only, never the token) and returned as a generic 500.
+ */
 export function queryFailed(
   context: string,
   error: { message: string; code?: string },
+  httpStatus?: number,
 ): NextResponse {
+  if (httpStatus === 401) return unauthorized();
+  if (error.code === "42501") return notAuthorized();
+
   console.error("admin_query_failed", {
     context,
     message: error.message,
@@ -70,52 +88,6 @@ function readBearerToken(request: Request): string | null {
   return header.slice("Bearer ".length).trim() || null;
 }
 
-/**
- * Records an `admin_auth_denied` row, at most one per actor per {@link DENIAL_DEDUPE_MINUTES}
- * minutes: any authenticated user can call `/api/admin/*`, so unthrottled logging could be
- * flooded. A concurrent duplicate is acceptable (no lock).
- */
-async function recordDenial(
-  client: ReturnType<typeof getSupabaseServiceClient>,
-  actorUserId: string,
-  metadata?: Record<string, string>,
-): Promise<void> {
-  const since = new Date(
-    Date.now() - DENIAL_DEDUPE_MINUTES * 60_000,
-  ).toISOString();
-
-  const { data: recent, error: recentError } = await client
-    .from("admin_actions")
-    .select("id")
-    .eq("actor_user_id", actorUserId)
-    .eq("action", "admin_auth_denied")
-    .gte("created_at", since)
-    .limit(1);
-
-  if (recentError) {
-    console.error("admin_auth_denied_dedupe_failed", {
-      message: recentError.message,
-      code: recentError.code,
-    });
-    return;
-  }
-  if (recent && recent.length > 0) {
-    return;
-  }
-
-  const { error: logError } = await client.from("admin_actions").insert({
-    actor_user_id: actorUserId,
-    action: "admin_auth_denied",
-    ...(metadata ? { metadata } : {}),
-  });
-  if (logError) {
-    console.error("admin_auth_denied_log_failed", {
-      message: logError.message,
-      code: logError.code,
-    });
-  }
-}
-
 export interface AuthorizeAdminOptions {
   /**
    * Minimum authentication assurance. Defaults to `"aal2"` (password + TOTP).
@@ -126,22 +98,23 @@ export interface AuthorizeAdminOptions {
 
 /**
  * Re-authorizes one `/api/admin/*` request:
- * bearer token → `auth.getUser` → active `platform_admins` row (`revoked_at IS NULL`)
- * → assurance level (`aal2` by default).
- * - no / bad token → 401 (not logged)
- * - valid token, no active admin row → 403 `Not authorized` + a deduped `admin_auth_denied` row
- * - active admin without a completed TOTP step → 403 `MFA required` (`code: "mfa_required"`)
- *   + a deduped `admin_auth_denied` row with `metadata.reason = "mfa_required"`
+ * env → bearer token → `auth.getUser` → `admin_console_authorize(minAal)`, where the database
+ * checks the live session, the active `platform_admins` row and the assurance level (`aal2` +
+ * TOTP by default) and writes the deduped `admin_auth_denied` row (ADR-117).
  * - missing server env → 500
+ * - no / bad token, or a session the database no longer knows → 401 (not logged)
+ * - valid token, no active admin row → 403 `Not authorized`
+ * - active admin without a completed TOTP step → 403 `MFA required` (`code: "mfa_required"`)
  */
 export async function authorizeAdminRequest(
   request: Request,
   options: AuthorizeAdminOptions = {},
 ): Promise<AdminAuthResult> {
   const minAal = options.minAal ?? "aal2";
-  let client: ReturnType<typeof getSupabaseServiceClient>;
+
+  let config: ReturnType<typeof readAdminSupabaseConfig>;
   try {
-    client = getSupabaseServiceClient();
+    config = readAdminSupabaseConfig();
   } catch (err) {
     if (err instanceof AdminConfigError) {
       console.error("admin_console_misconfigured", { message: err.message });
@@ -155,37 +128,38 @@ export async function authorizeAdminRequest(
     return { ok: false, status: 401 };
   }
 
+  const client = createAdminUserClient(config, token);
+
   const { data: userData, error: userError } = await client.auth.getUser(token);
   const user = userData?.user;
   if (userError || !user) {
     return { ok: false, status: 401 };
   }
 
-  const { data: adminRow, error: adminError } = await client
-    .from("platform_admins")
-    .select("user_id")
-    .eq("user_id", user.id)
-    .is("revoked_at", null)
-    .maybeSingle();
-
-  if (adminError) {
-    console.error("admin_lookup_failed", {
-      message: adminError.message,
-      code: adminError.code,
+  const { data: status, error: authorizeError } = await client.rpc(
+    "admin_console_authorize",
+    { p_min_aal: minAal },
+  );
+  if (authorizeError) {
+    console.error("admin_authorize_failed", {
+      message: authorizeError.message,
+      code: authorizeError.code,
     });
     return { ok: false, status: 500 };
   }
 
-  if (!adminRow) {
-    await recordDenial(client, user.id);
-    return { ok: false, status: 403 };
+  switch (status) {
+    case "ok":
+      return { ok: true, userId: user.id, email: user.email ?? "", user, client };
+    case "unauthorized":
+      return { ok: false, status: 401 };
+    case "not_admin":
+      return { ok: false, status: 403 };
+    case "mfa_required":
+      return { ok: false, status: 403, reason: "mfa_required" };
+    default:
+      // Unknown status from the database: fail closed.
+      console.error("admin_authorize_unexpected_status", { status: String(status) });
+      return { ok: false, status: 500 };
   }
-
-  // `getUser` just validated this exact token, so its claims can be read without re-verifying.
-  if (minAal === "aal2" && !meetsAal2(readAuthAssurance(token))) {
-    await recordDenial(client, user.id, { reason: "mfa_required" });
-    return { ok: false, status: 403, reason: "mfa_required" };
-  }
-
-  return { ok: true, userId: user.id, email: user.email ?? "" };
 }

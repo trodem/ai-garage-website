@@ -2,6 +2,8 @@
 
 **Status:** planned (2026-12-16) — hardening of the shipped admin console v1 (`docs/tasks/admin-console.md`, website `05cbc5a`, app `cb7b89e6`, **ADR-115**). Not a rewrite: same URL (`gariq.app/admin`), same Supabase Auth, same `platform_admins` table, same Turnstile. A separate-credentials / subdomain / own-login redesign was **discarded by the owner** and must not come back.
 
+**Status update (2026-12-16):** the console no longer uses the `service_role` key; it runs on the admin's own token with the access decision in the database (app ADR-117, brief `admin-console-no-service-role` in the app repo; phase 1 implemented, production rollout owner-gated).
+
 ## Goal
 
 Make a stolen or guessed password worthless for the console (outside the short, owner-opened TOTP enrollment window — see ADR-116 "Honest exposure"). The admin identity becomes a **dedicated Supabase account used only for the console** (new mailbox, never the owner's personal app account `demtrodev@gmail.com`), signed in with a strong password **and** a mandatory TOTP factor. The server grants console data only for a token at `aal2`. Fold in the open sec-audit findings (MFA, sign-out revocation, CSP/framing, denial-log flooding, email rate cap, audit-trail FK + `search_path`).

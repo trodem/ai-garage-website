@@ -1,10 +1,5 @@
 import { NextResponse } from "next/server";
-import {
-  authFailureResponse,
-  authorizeAdminRequest,
-  queryFailed,
-} from "@/lib/admin/serverAuth";
-import { getSupabaseServiceClient } from "@/lib/admin/supabaseServiceClient";
+import { authFailureResponse, authorizeAdminRequest } from "@/lib/admin/serverAuth";
 
 export const dynamic = "force-dynamic";
 
@@ -20,14 +15,8 @@ export async function GET(request: Request) {
     return authFailureResponse(auth);
   }
 
-  const { data, error } = await getSupabaseServiceClient().auth.admin.mfa.listFactors({
-    userId: auth.userId,
-  });
-  if (error) {
-    return queryFailed("mfa_list_factors", error);
-  }
-
-  const enrolled = data.factors.some(
+  // The user's own factors come with the `getUser` response that just validated this token.
+  const enrolled = (auth.user.factors ?? []).some(
     (factor) => factor.factor_type === "totp" && factor.status === "verified",
   );
   return NextResponse.json({ enrolled });
