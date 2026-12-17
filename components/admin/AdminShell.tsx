@@ -16,6 +16,9 @@ import AdminSidebar from "./AdminSidebar";
 
 type ShellStatus = "booting" | "signed_out" | "verifying" | "ready" | "error";
 
+const REVOKE_INCOMPLETE_NOTICE =
+  "This browser is signed out, but other sessions could not be revoked. Sign in and sign out again.";
+
 type Props = {
   children: ReactNode;
 };
@@ -29,6 +32,7 @@ export default function AdminShell({ children }: Props) {
   const [status, setStatus] = useState<ShellStatus>("booting");
   const [email, setEmail] = useState("");
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [revokeNotice, setRevokeNotice] = useState<string | null>(null);
   const statusRef = useRef<ShellStatus>("booting");
 
   const updateStatus = useCallback((next: ShellStatus) => {
@@ -36,8 +40,13 @@ export default function AdminShell({ children }: Props) {
     setStatus(next);
   }, []);
 
+  const noteRevokeResult = useCallback((revoked: boolean) => {
+    setRevokeNotice(revoked ? null : REVOKE_INCOMPLETE_NOTICE);
+  }, []);
+
   const verify = useCallback(async () => {
     if (!getSession()) {
+      noteRevokeResult(await signOutEverywhere());
       updateStatus("signed_out");
       return;
     }
@@ -59,9 +68,14 @@ export default function AdminShell({ children }: Props) {
       updateStatus("error");
     } catch {
       // No usable session left (refresh failed) or network failure.
-      updateStatus(getSession() ? "error" : "signed_out");
+      if (!getSession()) {
+        noteRevokeResult(await signOutEverywhere());
+        updateStatus("signed_out");
+        return;
+      }
+      updateStatus("error");
     }
-  }, [updateStatus]);
+  }, [noteRevokeResult, updateStatus]);
 
   useEffect(() => {
     void verify();
@@ -78,8 +92,9 @@ export default function AdminShell({ children }: Props) {
 
   const handleSignOut = () => {
     setDrawerOpen(false);
-    // Revokes the account's sessions on the server, then clears the stored one.
-    void signOutEverywhere();
+    void (async () => {
+      noteRevokeResult(await signOutEverywhere());
+    })();
   };
 
   if (status === "booting") {
@@ -96,7 +111,7 @@ export default function AdminShell({ children }: Props) {
   if (status === "signed_out") {
     return (
       <StandalonePageShell>
-        <AdminLoginForm />
+        <AdminLoginForm notice={revokeNotice} />
       </StandalonePageShell>
     );
   }

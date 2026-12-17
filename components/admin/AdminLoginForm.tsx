@@ -18,6 +18,8 @@ import AdminTurnstile, { type AdminTurnstileHandle } from "./AdminTurnstile";
 type Props = {
   /** Called after the session is stored (e.g. navigate on the standalone login page). */
   onSignedIn?: () => void;
+  /** Shown when this browser signed out but other sessions could not be revoked. */
+  notice?: string | null;
 };
 
 type Step =
@@ -49,7 +51,7 @@ function describeSignInError(err: unknown): string {
  *    one-time enrollment step runs;
  * 3. only the resulting `aal2` session is confirmed by `POST /api/admin/session` and stored.
  */
-export default function AdminLoginForm({ onSignedIn }: Props) {
+export default function AdminLoginForm({ onSignedIn, notice }: Props) {
   const turnstileConfigured = Boolean(
     process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim(),
   );
@@ -145,6 +147,12 @@ export default function AdminLoginForm({ onSignedIn }: Props) {
         <LogoIcon className="h-16 w-16 sm:h-20 sm:w-20" />
         <GarIqWordmark size="sm" />
       </div>
+
+      {notice ? (
+        <p role="alert" className="mt-6 text-sm text-red-600 dark:text-red-400">
+          {notice}
+        </p>
+      ) : null}
 
       {step.kind === "challenge" ? (
         <AdminMfaChallengeStep

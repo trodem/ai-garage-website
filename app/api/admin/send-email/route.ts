@@ -1,8 +1,5 @@
 import { AdminMessageEmail } from '@/emails/AdminMessageEmail';
-import {
-  ADMIN_EMAIL_HOURLY_CAP,
-  ADMIN_EMAIL_RETRY_AFTER_SECONDS,
-} from '@/lib/admin/limits';
+import { ADMIN_EMAIL_RETRY_AFTER_SECONDS } from '@/lib/admin/limits';
 import { authFailureResponse, authorizeAdminRequest, queryFailed } from '@/lib/admin/serverAuth';
 import { render } from '@react-email/render';
 import { NextResponse } from 'next/server';
@@ -22,40 +19,47 @@ const bodySchema = z.object({
   body: z.string().trim().min(1).max(5000),
 });
 
+type RpcError = { message: string; code?: string };
+
+function emailCapResponse(): NextResponse {
+  return NextResponse.json(
+    { error: 'Rate limit exceeded' },
+    {
+      status: 429,
+      headers: { 'Retry-After': String(ADMIN_EMAIL_RETRY_AFTER_SECONDS) },
+    },
+  );
+}
+
+function emailMisconfigured(): NextResponse {
+  return NextResponse.json(
+    { error: 'Server misconfigured: missing email configuration.' },
+    { status: 500 },
+  );
+}
+
+/** Cap and missing audit hash are raised by reserve. Other failures stay on the shared mapper. */
+function reserveFailed(error: RpcError, httpStatus?: number): NextResponse {
+  if (error.code === 'P0001' && error.message.includes('email_cap_exceeded')) {
+    return emailCapResponse();
+  }
+  if (error.code === 'P0001' && error.message.includes('email_audit_unconfigured')) {
+    return emailMisconfigured();
+  }
+  return queryFailed('admin_email_reserve', error, httpStatus);
+}
+
 export async function POST(request: Request) {
   const auth = await authorizeAdminRequest(request);
   if (!auth.ok) {
     return authFailureResponse(auth);
   }
 
-  // Per-admin cap (rolling hour), counted from the audit log by the database and checked before
-  // any Resend call, so a stolen session cannot relay mass mail through the verified sender domain.
-  const client = auth.client;
-  const {
-    data: sentLastHour,
-    error: countError,
-    status: countStatus,
-  } = await client.rpc('admin_console_email_sends_last_hour');
-  if (countError) {
-    return queryFailed('admin_email_cap_count', countError, countStatus);
-  }
-  if (((sentLastHour as number | null) ?? 0) >= ADMIN_EMAIL_HOURLY_CAP) {
-    return NextResponse.json(
-      { error: 'Rate limit exceeded' },
-      {
-        status: 429,
-        headers: { 'Retry-After': String(ADMIN_EMAIL_RETRY_AFTER_SECONDS) },
-      },
-    );
-  }
-
   const resendKey = process.env.RESEND_API_KEY;
   const from = process.env.GARAGE_INVITE_EMAIL_FROM;
-  if (!resendKey || !from) {
-    return NextResponse.json(
-      { error: 'Server misconfigured: missing Resend configuration.' },
-      { status: 500 },
-    );
+  const auditSecret = process.env.ADMIN_CONSOLE_EMAIL_AUDIT_SECRET?.trim();
+  if (!resendKey || !from || !auditSecret) {
+    return emailMisconfigured();
   }
 
   let json: unknown;
@@ -74,6 +78,7 @@ export async function POST(request: Request) {
   }
 
   const { to, subject, body } = parsed.data;
+  const client = auth.client;
 
   // Recipient must be an existing GarIQ user (exact email match); never a free-form address.
   const {
@@ -95,34 +100,62 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Recipient is not a GarIQ user' }, { status: 404 });
   }
 
-  const html = await render(AdminMessageEmail({ subject, body }));
+  const { data: reservationId, error: reserveError, status: reserveStatus } = await client.rpc(
+    'admin_console_reserve_email_send',
+    {
+      p_target_user_id: targetUserId,
+      p_to: to,
+      p_subject: subject,
+    },
+  );
+  if (reserveError) {
+    return reserveFailed(reserveError, reserveStatus);
+  }
+  if (typeof reservationId !== 'string' || reservationId.length === 0) {
+    return queryFailed('admin_email_reserve', { message: 'reservation id missing', code: '22023' });
+  }
 
-  const resend = new Resend(resendKey);
-  const { data, error } = await resend.emails.send({ from, to, subject, html });
-
-  if (error) {
-    // Never log the message body.
-    console.error('resend_admin_email_failed', {
-      message: error.message,
-      name: error.name,
+  const release = async () => {
+    const { error: releaseError } = await client.rpc('admin_console_release_email_reservation', {
+      p_reservation_id: reservationId,
     });
+    if (releaseError) {
+      console.error('admin_email_reservation_release_failed', { code: releaseError.code });
+    }
+  };
+
+  let resendId: string;
+  try {
+    const html = await render(AdminMessageEmail({ subject, body }));
+    const resend = new Resend(resendKey);
+    const { data, error } = await resend.emails.send({ from, to, subject, html });
+    if (error || !data?.id) {
+      if (error) {
+        console.error('resend_admin_email_failed', {
+          message: error.message,
+          name: error.name,
+        });
+      }
+      await release();
+      return NextResponse.json({ error: 'Failed to send email' }, { status: 502 });
+    }
+    resendId = data.id;
+  } catch (err) {
+    console.error('resend_admin_email_failed', {
+      message: err instanceof Error ? err.message : 'send failed',
+    });
+    await release();
     return NextResponse.json({ error: 'Failed to send email' }, { status: 502 });
   }
 
-  const resendId = data?.id ?? null;
-
-  const { error: logError } = await client.rpc('admin_console_record_email_sent', {
-    p_target_user_id: targetUserId,
-    p_to: to,
-    p_subject: subject,
+  const { error: logError } = await client.rpc('admin_console_commit_email_sent', {
+    p_reservation_id: reservationId,
     p_resend_id: resendId,
+    p_audit_secret: auditSecret,
   });
   if (logError) {
-    // The email already went out: still report success, but record the logging failure.
-    console.error('admin_email_sent_log_failed', {
-      message: logError.message,
-      code: logError.code,
-    });
+    // The email already went out. Do not release the reservation; log the code only.
+    console.error('admin_email_sent_log_failed', { code: logError.code });
   }
 
   return NextResponse.json({ ok: true, id: resendId });

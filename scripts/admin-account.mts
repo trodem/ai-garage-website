@@ -5,27 +5,34 @@
  *   node scripts/admin-account.mts create --email <address>
  *   node scripts/admin-account.mts rotate --email <address>
  *
- * Environment (shell session only, never a file, never Vercel, never printed):
- *   NEXT_PUBLIC_SUPABASE_URL      e.g. https://<ref>.supabase.co or http://127.0.0.1:54321
- *   SUPABASE_SERVICE_ROLE_KEY     service-role key of that project
+ * Environment (shell session only, never a file, never Vercel, never printed).
+ * The project URL may be a normal assignment. The service-role key must not be a quoted literal:
+ *   $secure = Read-Host -AsSecureString -Prompt 'SUPABASE_SERVICE_ROLE_KEY'
+ *   $env:SUPABASE_SERVICE_ROLE_KEY = [System.Net.NetworkCredential]::new('', $secure).Password
+ *   Remove-Item Env:SUPABASE_SERVICE_ROLE_KEY
  *
  * Safety:
  * - the password is read from a hidden prompt (typed twice), never from argv;
- * - against a non-local host a TTY is required and the project ref must be typed to confirm;
+ * - a non-local URL is refused unless it is the pinned production origin, and the operator
+ *   must type that project's ref (the prompt does not print it);
  * - the 14-character admin policy and a Have-I-Been-Pwned k-anonymity check run first
- *   (only the first 5 hex chars of the SHA-1 leave the machine; fail closed if unreachable);
+ *   (only the first 5 hex chars of the SHA-1 leave the machine; fail closed if unreachable
+ *   or if the lookup exceeds 10 seconds);
  * - `create` refuses an existing email and never offers a public sign-up path;
+ * - `rotate` then revokes every session of that user via the Auth admin logout route;
  * - for local automation only, a NON-TTY stdin is accepted as "first line = password",
  *   and only when the target host is 127.0.0.1 / localhost.
  */
 import { createHash } from "node:crypto";
 import readline from "node:readline";
 import { createClient } from "@supabase/supabase-js";
+import {
+  assertAdminAccountTarget,
+  PRODUCTION_PROJECT_REF,
+} from "../lib/admin/adminAccountTarget.ts";
 import { validateAdminPassword } from "../lib/admin/passwordPolicy.ts";
 
 type Command = "create" | "rotate";
-
-const LOCAL_HOSTS = new Set(["127.0.0.1", "localhost"]);
 
 function fail(message: string): never {
   process.stderr.write(`admin-account: ${message}\n`);
@@ -108,6 +115,7 @@ async function isPwned(password: string): Promise<boolean> {
   const suffix = sha1.slice(5);
   const response = await fetch(`https://api.pwnedpasswords.com/range/${prefix}`, {
     headers: { "Add-Padding": "true" },
+    signal: AbortSignal.timeout(10_000),
   });
   if (!response.ok) {
     throw new Error(`pwned-passwords lookup failed (${response.status})`);
@@ -128,17 +136,20 @@ async function main(): Promise<void> {
     fail("NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must be set in this shell session");
   }
 
-  const host = new URL(url).hostname;
-  const isLocal = LOCAL_HOSTS.has(host);
+  let target: "local" | "production";
+  try {
+    target = assertAdminAccountTarget(url);
+  } catch (err) {
+    fail(err instanceof Error ? err.message : "refusing this admin target");
+  }
   const interactive = Boolean(process.stdin.isTTY);
 
-  if (!isLocal) {
+  if (target === "production") {
     if (!interactive) {
       fail("a non-local project requires an interactive terminal (TTY)");
     }
-    const projectRef = host.split(".")[0];
-    const typed = await ask(`Target project ${host}. Type the project ref (${projectRef}) to continue: `);
-    if (typed !== projectRef) {
+    const typed = await ask("Type the production project ref to continue: ");
+    if (typed !== PRODUCTION_PROJECT_REF) {
       fail("project ref did not match; aborted");
     }
   }
@@ -229,6 +240,23 @@ async function main(): Promise<void> {
   const { error: updateError } = await client.auth.admin.updateUserById(matchedUserId, { password });
   if (updateError) {
     fail(`could not rotate the password: ${updateError.message}`);
+  }
+
+  const logout = await fetch(
+    `${new URL(url).origin}/auth/v1/admin/users/${matchedUserId}/logout?scope=global`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${serviceKey}`,
+        apikey: serviceKey,
+      },
+    },
+  );
+  if (logout.status !== 204) {
+    process.stderr.write(
+      `password was rotated but existing sessions were not revoked: HTTP ${logout.status}\n`,
+    );
+    process.exit(1);
   }
   process.stdout.write(`Password rotated for ${email}.\n`);
 }
