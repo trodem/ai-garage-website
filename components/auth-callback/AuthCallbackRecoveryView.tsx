@@ -10,6 +10,7 @@ import {
   getAuthCallbackCopy,
   type AuthCallbackLocale,
 } from "@/lib/authCallbackMessages";
+import { normalizeAuthPassword } from "@/lib/auth/normalizeAuthPassword";
 import { getSupabaseBrowserClient } from "@/lib/supabaseBrowserClient";
 
 type Props = {
@@ -90,11 +91,8 @@ export default function AuthCallbackRecoveryView({ locale = "en" }: Props) {
         if (cancelled) {
           return;
         }
-        const message =
-          err instanceof Error && err.message.trim()
-            ? err.message
-            : copy.sessionFailed;
-        setErrorMessage(message);
+        console.warn("auth_callback_recovery_session_failed", err);
+        setErrorMessage(copy.sessionFailed);
         setPhase("error");
       }
     })();
@@ -108,11 +106,12 @@ export default function AuthCallbackRecoveryView({ locale = "en" }: Props) {
     event.preventDefault();
     setFieldError(null);
 
-    if (password.length < 8) {
+    const normalizedPassword = normalizeAuthPassword(password);
+    if (normalizedPassword.length < 8) {
       setFieldError(copy.passwordTooShort);
       return;
     }
-    if (password !== confirmPassword) {
+    if (normalizedPassword !== normalizeAuthPassword(confirmPassword)) {
       setFieldError(copy.passwordMismatch);
       return;
     }
@@ -120,19 +119,23 @@ export default function AuthCallbackRecoveryView({ locale = "en" }: Props) {
     setSubmitting(true);
     try {
       const supabase = getSupabaseBrowserClient();
-      const { error } = await supabase.auth.updateUser({ password });
+      const { error } = await supabase.auth.updateUser({ password: normalizedPassword });
       if (error) {
-        setFieldError(error.message);
+        console.warn("auth_callback_recovery_update_failed", error);
+        setFieldError(copy.updateFailed);
         return;
       }
-      await supabase.auth.signOut();
+      // The password is already changed; never leave the recovery session live in this
+      // browser. If the global sign-out fails, still drop the local session.
+      const { error: signOutError } = await supabase.auth.signOut();
+      if (signOutError) {
+        console.warn("auth_callback_recovery_signout_failed", signOutError);
+        await supabase.auth.signOut({ scope: "local" });
+      }
       setPhase("success");
     } catch (err) {
-      setFieldError(
-        err instanceof Error && err.message.trim()
-          ? err.message
-          : copy.updateFailed,
-      );
+      console.warn("auth_callback_recovery_update_failed", err);
+      setFieldError(copy.updateFailed);
     } finally {
       setSubmitting(false);
     }

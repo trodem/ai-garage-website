@@ -44,7 +44,7 @@ automatisches Speichern**. Jeder Eintrag durchläuft denselben Prüfschritt.
 | Sitzungspersistenz | Sitzung bleibt über App-Neustarts hinweg erhalten (Token-Auto-Refresh via AsyncStorage) |
 | E-Mail-Bestätigung | Pflicht vor dem Zugriff auf den Hauptbereich; Browser-Landing auf `https://gariq.app/auth/callback` (ADR-047) |
 | Passwort vergessen | Reset-E-Mail anfordern; nicht-aufzählende Erfolgsmeldung (ADR-053) |
-| Passwort zurücksetzen | Recovery-Link öffnet die App per Deep-Link `ai-garage://auth/callback`; neues Passwort setzen, dann erneut anmelden |
+| Passwort zurücksetzen | Recovery-Link öffnet `https://gariq.app/auth/callback` im Browser; neues Passwort im Web-Formular setzen, dann in der App erneut anmelden (ADR-053) |
 | Onboarding | 3-Bildschirm-Onboarding beim ersten Login (aktuell **Stub** — Platzhalter) |
 | Fehleranzeige | Auth-Fehler erscheinen inline am Feld, nicht als generische Toasts |
 
