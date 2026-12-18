@@ -12,6 +12,38 @@ export interface AdminActionRow {
   created_at: string;
 }
 
+export interface AdminMonthlySignups {
+  /** `YYYY-MM`. */
+  month: string;
+  count: number;
+}
+
+export interface AdminMonthlyAiUsage {
+  /** `YYYY-MM`. */
+  month: string;
+  tokens: number;
+  credits: number;
+  requests: number;
+}
+
+export interface AdminTrialConversion {
+  /** Profiles whose trial ended, testers included. */
+  eligible: number;
+  /** Of those, the ones holding an active subscription today. */
+  converted: number;
+  /** `converted / eligible`, 4 decimals; `null` when `eligible` is 0. */
+  rate: number | null;
+}
+
+/** ADR-119: display-only estimate, never billing truth. */
+export interface AdminMrrEstimate {
+  /** Both prices are set in `plan_catalog`. */
+  configured: boolean;
+  monthly: number;
+  yearly: number;
+  amount_chf: number | null;
+}
+
 export interface AdminDashboardMetrics {
   total_users: number;
   new_users_30d: number;
@@ -19,6 +51,14 @@ export interface AdminDashboardMetrics {
   active_subscribers: number;
   expired_read_only_trials: number;
   ai_tokens_this_month: number;
+  /** Twelve buckets, oldest first, empty months included. */
+  signups_by_month: AdminMonthlySignups[];
+  /** Twelve buckets, oldest first, empty months included. */
+  ai_by_month: AdminMonthlyAiUsage[];
+  trial_conversion: AdminTrialConversion;
+  /** Snapshot proxy (ADR-119): one row per profile, not an event log. */
+  churn_30d: { count: number };
+  mrr_estimate: AdminMrrEstimate;
   recent_actions: AdminActionRow[];
 }
 

@@ -3,10 +3,18 @@
 import { useCallback, useEffect, useState } from "react";
 import { adminFetch } from "@/lib/admin/session";
 import { actionDetail, actionLabel, formatDateTime, formatNumber } from "@/lib/admin/format";
-import type { AdminDashboardMetrics } from "@/lib/admin/types";
+import type { AdminDashboardMetrics, AdminMrrEstimate } from "@/lib/admin/types";
+
+type MetricKey =
+  | "total_users"
+  | "new_users_30d"
+  | "users_in_trial"
+  | "active_subscribers"
+  | "expired_read_only_trials"
+  | "ai_tokens_this_month";
 
 type MetricCard = {
-  key: keyof Omit<AdminDashboardMetrics, "recent_actions">;
+  key: MetricKey;
   label: string;
   hint: string;
   accent: "indigo" | "cyan" | "pink";
@@ -26,6 +34,66 @@ const ACCENT_CLASSES: Record<MetricCard["accent"], string> = {
   cyan: "border-brand-cyan/30 bg-brand-cyan/10 dark:border-brand-cyan/40 dark:bg-brand-cyan/10",
   pink: "border-brand-pink/25 bg-brand-pink/10 dark:border-brand-pink/40 dark:bg-brand-pink/10",
 };
+
+function percent(rate: number | null): string {
+  return rate === null ? "—" : `${(rate * 100).toFixed(1)} %`;
+}
+
+function mrrLabel(mrr: AdminMrrEstimate): string {
+  if (!mrr.configured || mrr.amount_chf === null) {
+    return "Price not configured";
+  }
+  return `CHF ${mrr.amount_chf.toFixed(2)}`;
+}
+
+/**
+ * Twelve CSS bars, no chart dependency (ADR-119). Height is proportional to the series max;
+ * the value is printed under the bar so the page is readable without hovering.
+ */
+function BarSeries({
+  title,
+  hint,
+  items,
+  format,
+}: {
+  title: string;
+  hint: string;
+  items: { month: string; value: number }[];
+  format: (n: number) => string;
+}) {
+  const max = items.reduce((acc, item) => Math.max(acc, item.value), 0);
+  const total = items.reduce((acc, item) => acc + item.value, 0);
+
+  return (
+    <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+      <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+        <h2 className="text-base font-semibold tracking-tight text-slate-950 dark:text-white">{title}</h2>
+        <p className="text-sm text-slate-600 dark:text-slate-400">
+          {hint} · {format(total)} total
+        </p>
+      </div>
+      <div className="mt-4 flex items-end gap-1.5">
+        {items.map((item) => {
+          const count = item.value;
+          const height = max === 0 ? 4 : Math.max(4, Math.round((count / max) * 88));
+          return (
+            <div key={item.month} className="flex min-w-0 flex-1 flex-col items-center gap-1">
+              <div
+                className="w-full rounded-t bg-primary-500/80 dark:bg-primary-500"
+                style={{ height }}
+                aria-hidden
+              />
+              <span className="text-[10px] tabular-nums text-slate-500 dark:text-slate-400">
+                {format(count)}
+              </span>
+              <span className="text-[10px] text-slate-400 dark:text-slate-500">{item.month.slice(2)}</span>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
 
 export default function AdminDashboardView() {
   const [metrics, setMetrics] = useState<AdminDashboardMetrics | null>(null);
@@ -86,6 +154,65 @@ export default function AdminDashboardView() {
           </div>
         ))}
       </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+          <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">Trial → paid</p>
+          <p className="mt-2 text-2xl font-bold tracking-tight text-slate-950 dark:text-white">
+            {metrics ? percent(metrics.trial_conversion.rate) : "—"}
+          </p>
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+            {metrics
+              ? `${formatNumber(metrics.trial_conversion.converted)} of ${formatNumber(metrics.trial_conversion.eligible)} accounts whose trial ended`
+              : "Accounts whose trial ended and now hold a subscription"}
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+          <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">Churn, last 30 days (proxy)</p>
+          <p className="mt-2 text-2xl font-bold tracking-tight text-slate-950 dark:text-white">
+            {metrics ? formatNumber(metrics.churn_30d.count) : "—"}
+          </p>
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+            Cancellations and expiries seen on the subscription snapshot; resubscribing inside the window counts once
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+          <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">Monthly revenue (estimate)</p>
+          <p className="mt-2 text-2xl font-bold tracking-tight text-slate-950 dark:text-white">
+            {metrics ? mrrLabel(metrics.mrr_estimate) : "—"}
+          </p>
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+            {metrics && metrics.mrr_estimate.configured
+              ? `${formatNumber(metrics.mrr_estimate.monthly)} monthly + ${formatNumber(metrics.mrr_estimate.yearly)} yearly actives. The store price is the real one (RevenueCat).`
+              : "Fill price_chf_month and price_chf_year on plan_catalog to see a number. The store price is the real one (RevenueCat)."}
+          </p>
+        </div>
+      </div>
+
+      {metrics ? (
+        <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <BarSeries
+            title="Signups per month"
+            hint="Last 12 months"
+            items={metrics.signups_by_month.map((m) => ({ month: m.month, value: m.count }))}
+            format={formatNumber}
+          />
+          <BarSeries
+            title="AI tokens per month"
+            hint={`${formatNumber(metrics.ai_by_month.reduce((acc, m) => acc + m.requests, 0))} requests`}
+            items={metrics.ai_by_month.map((m) => ({ month: m.month, value: m.tokens }))}
+            format={formatNumber}
+          />
+        </div>
+      ) : null}
+
+      {metrics && metrics.ai_by_month.some((m) => m.credits > 0) ? (
+        <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+          AI credits this month: {formatNumber(metrics.ai_by_month[metrics.ai_by_month.length - 1]?.credits ?? 0)}
+        </p>
+      ) : null}
 
       <section className="mt-10" aria-labelledby="recent-actions-title">
         <h2
