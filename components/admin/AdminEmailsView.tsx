@@ -1,14 +1,56 @@
 "use client";
 
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { adminFetch } from "@/lib/admin/session";
 import { sendAdminEmail } from "@/lib/admin/sendEmail";
 import { formatDateTime } from "@/lib/admin/format";
+import {
+  DELIVERY_MAX_IDS,
+  deliveryLabel,
+  isDeliveryProblem,
+  normalizeDeliveryEvent,
+} from "@/lib/admin/delivery";
 import type { AdminActionRow, AdminActionsList, AdminUserRow, AdminUsersPage } from "@/lib/admin/types";
+
+type DeliveryStatus = { last_event: string | null; error: string | null };
 
 const SEARCH_DEBOUNCE_MS = 300;
 
 type Recipient = { email: string; name: string };
+
+/**
+ * Delivery badge for one history row: unknown / provider error renders "—" with the reason in a
+ * tooltip, never a made-up status (the console never claims more than Resend told it).
+ */
+function renderDeliveryCell(
+  row: AdminActionRow,
+  delivery: Record<string, DeliveryStatus> | null,
+): ReactNode {
+  const id = typeof row.metadata.resend_id === "string" ? row.metadata.resend_id : "";
+  if (!delivery || id === "" || !(id in delivery)) {
+    return <span className="text-slate-400 dark:text-slate-500">—</span>;
+  }
+  const status = delivery[id];
+  const event = normalizeDeliveryEvent(status.last_event);
+  if (!event) {
+    return (
+      <span className="text-slate-400 dark:text-slate-500" title={status.error ?? "unknown"}>
+        —
+      </span>
+    );
+  }
+  return (
+    <span
+      className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
+        isDeliveryProblem(event)
+          ? "bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300"
+          : "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300"
+      }`}
+    >
+      {deliveryLabel(event)}
+    </span>
+  );
+}
 
 export default function AdminEmailsView() {
   // Recipient picker
@@ -28,6 +70,11 @@ export default function AdminEmailsView() {
   const [history, setHistory] = useState<AdminActionRow[] | null>(null);
   const [historyError, setHistoryError] = useState<string | null>(null);
   const [historyLoading, setHistoryLoading] = useState(true);
+
+  // Delivery status is fetched on demand, never stored: Resend stays the only source (ADR follow-up).
+  const [delivery, setDelivery] = useState<Record<string, DeliveryStatus> | null>(null);
+  const [deliveryLoading, setDeliveryLoading] = useState(false);
+  const [deliveryError, setDeliveryError] = useState<string | null>(null);
 
   const loadHistory = useCallback(async () => {
     setHistoryLoading(true);
@@ -89,6 +136,45 @@ export default function AdminEmailsView() {
       controller.abort();
     };
   }, [recipientQuery, recipient]);
+
+  const refreshDelivery = async () => {
+    const ids = Array.from(
+      new Set(
+        (history ?? [])
+          .map((row) => row.metadata.resend_id)
+          .filter((value): value is string => typeof value === "string" && value.trim() !== ""),
+      ),
+    ).slice(0, DELIVERY_MAX_IDS);
+
+    if (ids.length === 0) {
+      setDeliveryError("No stored Resend ids yet: send an email first.");
+      return;
+    }
+
+    setDeliveryLoading(true);
+    setDeliveryError(null);
+    try {
+      const response = await adminFetch("/api/admin/emails/delivery", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ids }),
+      });
+      if (!response.ok) {
+        setDeliveryError(
+          response.status === 503
+            ? "Delivery check unavailable: RESEND_API_KEY is not configured."
+            : `Could not read the delivery status (${response.status}).`,
+        );
+        return;
+      }
+      const payload = (await response.json()) as { statuses: Record<string, DeliveryStatus> };
+      setDelivery(payload.statuses);
+    } catch {
+      setDeliveryError("Could not read the delivery status.");
+    } finally {
+      setDeliveryLoading(false);
+    }
+  };
 
   const handleSend = async (event: FormEvent) => {
     event.preventDefault();
@@ -242,9 +328,25 @@ export default function AdminEmailsView() {
       </section>
 
       <section className="mt-10" aria-labelledby="history-title">
-        <h2 id="history-title" className="text-lg font-semibold tracking-tight text-slate-950 dark:text-white">
-          Sent emails
-        </h2>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <h2 id="history-title" className="text-lg font-semibold tracking-tight text-slate-950 dark:text-white">
+            Sent emails
+          </h2>
+          <button
+            type="button"
+            onClick={() => void refreshDelivery()}
+            disabled={deliveryLoading || historyLoading}
+            className="min-h-11 w-fit rounded-full border border-slate-300 px-4 text-sm font-semibold text-slate-800 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
+          >
+            {deliveryLoading ? "Reading status…" : "Refresh status"}
+          </button>
+        </div>
+
+        {deliveryError ? (
+          <p role="alert" className="mt-3 text-sm text-red-600 dark:text-red-400">
+            {deliveryError}
+          </p>
+        ) : null}
 
         {historyError ? (
           <div role="alert" className="mt-3 rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-700 dark:border-red-500/40 dark:bg-red-950/40 dark:text-red-300">
@@ -263,13 +365,14 @@ export default function AdminEmailsView() {
                 <th scope="col" className="px-4 py-3 font-semibold">Subject</th>
                 <th scope="col" className="px-4 py-3 font-semibold">Sent by</th>
                 <th scope="col" className="px-4 py-3 font-semibold">Sent at</th>
+                <th scope="col" className="px-4 py-3 font-semibold">Delivery</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {historyLoading && !history ? (
                 [0, 1, 2].map((i) => (
                   <tr key={i}>
-                    <td colSpan={4} className="px-4 py-3">
+                    <td colSpan={5} className="px-4 py-3">
                       <div className="h-6 animate-pulse rounded bg-slate-100 dark:bg-slate-800" />
                     </td>
                   </tr>
@@ -285,11 +388,14 @@ export default function AdminEmailsView() {
                     </td>
                     <td className="px-4 py-3 text-slate-700 dark:text-slate-300">{row.actor_email ?? "—"}</td>
                     <td className="whitespace-nowrap px-4 py-3 text-slate-700 dark:text-slate-300">{formatDateTime(row.created_at)}</td>
+                    <td className="whitespace-nowrap px-4 py-3">
+                      {renderDeliveryCell(row, delivery)}
+                    </td>
                   </tr>
                 ))
               ) : (
                 <tr>
-                  <td colSpan={4} className="px-4 py-8 text-center text-slate-500 dark:text-slate-400">
+                  <td colSpan={5} className="px-4 py-8 text-center text-slate-500 dark:text-slate-400">
                     No emails sent yet.
                   </td>
                 </tr>
