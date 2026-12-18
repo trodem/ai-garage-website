@@ -134,6 +134,23 @@ export interface AdminActionsList {
   rows: AdminActionRow[];
 }
 
+export interface AdminAdminsList {
+  rows: AdminAdminRow[];
+  total: number;
+  /** `true` when more rows exist than the database returns (cap 100). */
+  truncated: boolean;
+}
+
+/** One `platform_admins` row (ADR-115): managed only from the Supabase table editor. */
+export interface AdminAdminRow {
+  user_id: string;
+  email: string;
+  note: string | null;
+  added_by: string | null;
+  created_at: string;
+  revoked_at: string | null;
+}
+
 /**
  * One finding of the read-only health page (ADR-115/117 brief admin-health-checks). The keys
  * present depend on the check: every finding carries `user_id` and `email`.

@@ -7,6 +7,7 @@ import {
   IconLayoutDashboard,
   IconLogout,
   IconMail,
+  IconShieldCheck,
   IconUsers,
 } from "@tabler/icons-react";
 import GarIqWordmark from "@/components/GarIqWordmark";
@@ -24,6 +25,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/admin/users", label: "Users", icon: IconUsers, matchPrefix: true },
   { href: "/admin/emails", label: "Emails", icon: IconMail, matchPrefix: true },
   { href: "/admin/health", label: "Health", icon: IconHeartbeat, matchPrefix: true },
+  { href: "/admin/admins", label: "Admins", icon: IconShieldCheck, matchPrefix: true },
 ];
 
 type Props = {
