@@ -33,7 +33,32 @@ export interface AdminUserRow {
   subscription_status: string | null;
   last_sign_in_at: string | null;
   ai_tokens_this_month: number;
+  /** ADR-114 predicate, computed by the database: writes blocked until a subscription. */
+  read_only: boolean;
 }
+
+/** Filters the database accepts; any other value means `all` (writes enabled by ADR-114). */
+export const ADMIN_USER_FILTERS = [
+  "all",
+  "in_trial",
+  "trial_expired",
+  "read_only",
+  "subscribers",
+  "past_due",
+  "no_garage",
+] as const;
+
+export type AdminUserFilter = (typeof ADMIN_USER_FILTERS)[number];
+
+/** Sort keys the database accepts; any other value means `signed_up_desc`. */
+export const ADMIN_USER_SORTS = [
+  "signed_up_desc",
+  "last_sign_in_desc",
+  "ai_tokens_desc",
+  "trial_end_asc",
+] as const;
+
+export type AdminUserSort = (typeof ADMIN_USER_SORTS)[number];
 
 export interface AdminUsersPage {
   total: number;
