@@ -133,3 +133,39 @@ export interface AdminUserDetail {
 export interface AdminActionsList {
   rows: AdminActionRow[];
 }
+
+/**
+ * One finding of the read-only health page (ADR-115/117 brief admin-health-checks). The keys
+ * present depend on the check: every finding carries `user_id` and `email`.
+ */
+export interface AdminHealthFinding {
+  user_id: string;
+  email: string;
+  plan_key?: string;
+  status?: string | null;
+  current_period_end?: string | null;
+  updated_at?: string;
+  trial_started_at?: string | null;
+  trial_ends_at?: string | null;
+}
+
+export interface AdminHealthList {
+  rows: AdminHealthFinding[];
+  /** `true` when the list may be incomplete: the database caps it at 50 rows. */
+  truncated: boolean;
+}
+
+export interface AdminHealthChecks {
+  /** trial_ends_at - trial_started_at is not ~30 days (the zero-length-trial bug shape). */
+  trial_window_anomaly: AdminHealthList;
+  /** Live subscription whose period ended more than 3 days ago: the webhook missed it. */
+  period_expired: AdminHealthList;
+  /** past_due untouched for a week. */
+  past_due_over_7d: AdminHealthList;
+  /** No trial window and no live subscription: read-only for an invisible reason. */
+  trial_missing: AdminHealthList;
+  /** Subscription without the store product. */
+  missing_product_id: AdminHealthList;
+  /** Denied console requests in the last 24 hours: count only. */
+  auth_denied_24h: { count: number };
+}

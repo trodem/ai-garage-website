@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  IconHeartbeat,
   IconLayoutDashboard,
   IconLogout,
   IconMail,
@@ -22,6 +23,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/admin", label: "Dashboard", icon: IconLayoutDashboard, matchPrefix: false },
   { href: "/admin/users", label: "Users", icon: IconUsers, matchPrefix: true },
   { href: "/admin/emails", label: "Emails", icon: IconMail, matchPrefix: true },
+  { href: "/admin/health", label: "Health", icon: IconHeartbeat, matchPrefix: true },
 ];
 
 type Props = {
